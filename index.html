@@ -1,409 +1,44 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RankPath — North India Multi-University Counselling & Preference Generator</title>
-  <style>
-    :root {
-      --primary: #0f4c75;
-      --primary-dark: #0a3654;
-      --accent: #3282b8;
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #1b262c;
-      --muted: #5a6b7c;
-      --border: #dce4ec;
-      --safe-bg: #e6f7ee;
-      --safe-text: #0f6b3e;
-      --mod-bg: #fff4e5;
-      --mod-text: #b25e09;
-      --amb-bg: #eaf2ff;
-      --amb-text: #1d4ed8;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
-      color: #fff;
-      padding: 26px 20px;
-      text-align: center;
-      box-shadow: 0 4px 16px rgba(15, 76, 117, 0.2);
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: -0.5px;
-    }
-    .logo-circle {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: #fff;
-      color: var(--primary);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      font-weight: 900;
-    }
-    header p {
-      margin-top: 6px;
-      opacity: 0.92;
-      font-size: 0.98rem;
-      max-width: 720px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .container {
-      max-width: 1140px;
-      margin: 24px auto 48px;
-      padding: 0 16px;
-    }
-
-    .stepper {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      margin-bottom: 22px;
-      flex-wrap: wrap;
-    }
-    .step-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      border-radius: 999px;
-      background: #e2e8f0;
-      color: #475569;
-      font-size: 0.85rem;
-      font-weight: 700;
-      transition: all 0.2s;
-    }
-    .step-pill.active {
-      background: var(--primary);
-      color: #fff;
-      box-shadow: 0 4px 12px rgba(15, 76, 117, 0.25);
-    }
-    .step-pill.done {
-      background: var(--safe-bg);
-      color: var(--safe-text);
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
-      margin-bottom: 24px;
-    }
-
-    .section-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .uni-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-      gap: 14px;
-    }
-    .uni-card {
-      border: 2px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      cursor: pointer;
-      background: #fff;
-      transition: all 0.2s;
-    }
-    .uni-card:hover {
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(15, 76, 117, 0.08);
-    }
-    .uni-card.selected {
-      border-color: var(--primary);
-      background: #f0f7fc;
-    }
-    .uni-card h3 {
-      font-size: 1.02rem;
-      color: var(--primary-dark);
-      margin-bottom: 4px;
-    }
-    .uni-card .meta {
-      font-size: 0.82rem;
-      color: var(--muted);
-    }
-    .uni-tag {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.72rem;
-      font-weight: 700;
-      background: #e2e8f0;
-      color: #334155;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 16px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-    .field input, .field select {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 0.95rem;
-      color: var(--text);
-      background: #fff;
-    }
-    .field input:focus, .field select:focus {
-      outline: none;
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(50, 130, 184, 0.15);
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 20px;
-      align-items: center;
-    }
-    button {
-      padding: 11px 22px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.1s, background 0.2s;
-    }
-    button:active { transform: scale(0.98); }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-secondary { background: #edf2f7; color: var(--text); border: 1px solid var(--border); }
-    .btn-secondary:hover { background: #e2e8f0; }
-
-    .note { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
-
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-    .stat-box {
-      background: #f8fafc;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      text-align: center;
-    }
-    .stat-box .num { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
-    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
-
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 760px; }
-    th, td {
-      padding: 12px 14px;
-      text-align: left;
-      border-bottom: 1px solid var(--border);
-      font-size: 0.92rem;
-    }
-    th {
-      background: #f1f5f9;
-      color: var(--primary-dark);
-      font-weight: 700;
-      font-size: 0.82rem;
-      text-transform: uppercase;
-      letter-spacing: 0.3px;
-    }
-    tr:hover td { background: #f8fbff; }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 700;
-    }
-    .badge-safe { background: var(--safe-bg); color: var(--safe-text); }
-    .badge-mod { background: var(--mod-bg); color: var(--mod-text); }
-    .badge-amb { background: var(--amb-bg); color: var(--amb-text); }
-
-    .chance-bar { display: flex; align-items: center; gap: 8px; font-weight: 700; }
-    .bar-bg { width: 75px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
-    .bar-fill { height: 100%; border-radius: 999px; }
-
-    .empty-state { text-align: center; padding: 36px 20px; color: var(--muted); }
-    .hidden { display: none !important; }
-
-    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; }
-
-    @media print {
-      header { padding: 14px; }
-      .no-print { display: none !important; }
-      body { background: #fff; }
-      .card { box-shadow: none; border: 1px solid #ccc; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="brand">
-      <span class="logo-circle">R</span>
-      <span>RankPath</span>
-    </div>
-    <p>North India Multi-University Counselling &amp; College Preference Generator (UPTAC • DU / CUET • JAC Delhi • CSAB • IPU • Boards Merit)</p>
-  </header>
-
-  <main class="container">
-    <div class="stepper no-print">
-      <div class="step-pill active" id="pill1">1. Choose University / Counselling</div>
-      <div class="step-pill" id="pill2">2. Qualifying Exam &amp; Details</div>
-      <div class="step-pill" id="pill3">3. Preference List &amp; Chances</div>
-    </div>
-
-    <!-- STEP 1: University / Counselling Selection -->
-    <section class="card no-print" id="step1">
-      <div class="section-title">
-        <span>Step 1: Select University / Counselling Board</span>
-      </div>
-      <div class="uni-grid" id="uniGrid"></div>
-    </section>
-
-    <!-- STEP 2: Exam & Student Details -->
-    <section class="card no-print hidden" id="step2">
-      <div class="section-title">
-        <span id="step2Title">Step 2: Enter Your Exam &amp; Details</span>
-        <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:0.85rem;" onclick="goToStep(1)">← Change University</button>
-      </div>
-
-      <form id="rankForm">
-        <div class="form-grid">
-          <div class="field">
-            <label for="examType">Qualifying Exam Given</label>
-            <select id="examType" required></select>
-          </div>
-
-          <div class="field">
-            <label for="scoreInput" id="scoreLabel">JEE Main CRL Rank</label>
-            <input type="number" id="scoreInput" step="any" required placeholder="Enter value" />
-          </div>
-
-          <div class="field">
-            <label for="category">Category</label>
-            <select id="category">
-              <option value="GEN">General (UR / OPEN)</option>
-              <option value="OBC">OBC-NCL</option>
-              <option value="SC">SC</option>
-              <option value="ST">ST</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="branch">Preferred Branch / Course</label>
-            <select id="branch"></select>
-          </div>
-
-          <div class="field">
-            <label for="city">Preferred City / Region</label>
-            <select id="city"></select>
-          </div>
-
-          <div class="field">
-            <label for="budget">Max Annual Fees (₹)</label>
-            <select id="budget">
-              <option value="999999">No Budget Limit</option>
-              <option value="50000">Up to ₹50,000 / yr</option>
-              <option value="120000">Up to ₹1,20,000 / yr</option>
-              <option value="160000">Up to ₹1,60,000 / yr</option>
-              <option value="250000">Up to ₹2,50,000 / yr</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button type="submit" class="btn-primary">Search Colleges &amp; Show Chances →</button>
-          <button type="button" class="btn-secondary" id="fillSampleBtn">Fill Sample Data</button>
-          <span class="note">*Indicative North India cutoff data for project demo</span>
-        </div>
-      </form>
-    </section>
-
-    <!-- STEP 3: Results -->
-    <section class="card hidden" id="step3">
-      <div class="section-title">
-        <span>Your Personalized Preference List</span>
-        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:0.85rem;" onclick="goToStep(2)">← Edit Details</button>
-          <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:0.85rem;" onclick="window.print()">Print / Save PDF</button>
-        </div>
-      </div>
-
-      <p style="font-size:0.9rem;color:#475569;margin-bottom:14px;" id="profileSummary"></p>
-      <div class="stats-grid" id="statsGrid"></div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Pref #</th>
-              <th>College Name</th>
-              <th>Course / Branch</th>
-              <th>City / Type</th>
-              <th>Annual Fees</th>
-              <th id="cutoffColHeader">Prev. Closing</th>
-              <th>Admission Chance</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody id="resultsBody"></tbody>
-        </table>
-      </div>
-      <div id="emptyState" class="empty-state hidden">
-        No colleges matched your selected filters or score. Try widening the budget, selecting "All Branches", or choosing "All Cities".
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <strong>RankPath</strong> — North India Multi-University Preference Generator | Built by Devansh Kumar, Dev Sharma &amp; Ayush Pal
-  </footer>
-
-  <script>
-    // Counselling & University Catalog
-    const counsellings = [
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RankPath: North India counselling preference list</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1fb;--card:#fff;--ink:#17184a;--mute:#5d6085;--line:#d9dcf0;--brand:#3d37c9;--safe:#0d7a52;--mod:#a65f00;--dream:#b3265e}
+@media(prefers-color-scheme:dark){:root{--bg:#10112b;--card:#1a1c3d;--ink:#eef0ff;--mute:#a7abd0;--line:#31345f;--brand:#8c87ff;--safe:#4fd3a0;--mod:#ffbb55;--dream:#ff7eae;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+main{max-width:920px;margin:auto;padding:28px 16px 60px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.25}h1{font-size:2rem}h2{font-size:1.35rem;margin:26px 0 14px}
+p,small{color:var(--mute)}
+#path{display:flex;margin-top:22px}
+#path span{flex:1;border-top:5px solid var(--line);padding-top:8px;font-size:.85rem;color:var(--mute);transition:.4s}
+#path span.on{border-color:var(--brand);color:var(--ink);font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+button,input,select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px}
+button{cursor:pointer;transition:border-color .2s,transform .2s}button:hover{border-color:var(--brand);transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.pick{text-align:left;padding:16px}.pick small{display:block;margin-top:4px}
+.go{background:var(--brand);border-color:var(--brand);color:var(--card);font-weight:600}
+label{display:grid;gap:5px;font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center}
+.ring{width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring b{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+article em{color:var(--c);font-style:normal;font-weight:600}
+article div button{padding:5px 10px}
+section{animation:in .3s}@keyframes in{from{opacity:0}}
+@media(max-width:560px){article{grid-template-columns:76px 1fr}article>div:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{#path,button,.row{display:none}}
+</style></head><body><main>
+<h1>RankPath</h1><p>Choose your counselling, enter your marks and build your preference list.</p>
+<nav id="path"><span>Counselling</span><span>Exam</span><span>Details</span><span>Colleges</span></nav>
+<section id="v" aria-live="polite"></section>
+<p style="margin-top:30px"><small>Cutoffs and chances are demo estimates, not official data. Always check the official counselling website before filling your choices.</small></p>
+<p><small>Built by Devansh Kumar, Dev Sharma &amp; Ayush Pal</small></p>
+</main>
+<script>
+const counsellings = [
       {
         id: "UPTAC",
         name: "UPTAC (AKTU / UP Govt.)",
@@ -524,182 +159,37 @@
       { uni: "OTHER_NORTH", college: "Graphic Era University", branch: "CSE", city: "Dehradun", type: "Private", fees: 230000, pct: { GEN: 78, OBC: 74, SC: 66, ST: 60 }, score: { GEN: 540, OBC: 500, SC: 440, ST: 400 } },
       { uni: "OTHER_NORTH", college: "Bennett University", branch: "CSE", city: "Greater Noida", type: "Private", fees: 250000, pct: { GEN: 80, OBC: 76, SC: 68, ST: 62 }, score: { GEN: 580, OBC: 540, SC: 480, ST: 440 } }
     ];
-
-    let selectedUni = null;
-
-    function renderUniCards() {
-      const grid = document.getElementById("uniGrid");
-      grid.innerHTML = counsellings.map(c => `
-        <div class="uni-card" data-id="${c.id}" onclick="selectUni('${c.id}')">
-          <h3>${c.name}</h3>
-          <div class="meta">${c.desc}</div>
-          <span class="uni-tag">${c.tag}</span>
-        </div>
-      `).join("");
-    }
-
-    function selectUni(id) {
-      selectedUni = counsellings.find(c => c.id === id);
-      document.querySelectorAll(".uni-card").forEach(el => {
-        el.classList.toggle("selected", el.dataset.id === id);
-      });
-
-      document.getElementById("step2Title").textContent = `Step 2: ${selectedUni.name} — Exam & Details`;
-
-      // Populate exam dropdown
-      const examSelect = document.getElementById("examType");
-      examSelect.innerHTML = selectedUni.exams.map(e => `<option value="${e.value}">${e.label}</option>`).join("");
-      updateScoreField();
-
-      // Populate branch dropdown based on selected university
-      const uniRows = collegeData.filter(d => d.uni === id);
-      const branches = [...new Set(uniRows.map(d => d.branch))];
-      document.getElementById("branch").innerHTML =
-        `<option value="ALL">All Branches / Courses</option>` +
-        branches.map(b => `<option value="${b}">${b}</option>`).join("");
-
-      // Populate city dropdown based on selected university
-      const cities = [...new Set(uniRows.map(d => d.city))];
-      document.getElementById("city").innerHTML =
-        `<option value="ALL">All Cities</option>` +
-        cities.map(ct => `<option value="${ct}">${ct}</option>`).join("");
-
-      goToStep(2);
-    }
-
-    function updateScoreField() {
-      if (!selectedUni) return;
-      const examVal = document.getElementById("examType").value;
-      const ex = selectedUni.exams.find(e => e.value === examVal);
-      document.getElementById("scoreLabel").textContent = ex.label;
-      const input = document.getElementById("scoreInput");
-      input.placeholder = ex.placeholder;
-      input.value = ex.sample;
-      if (ex.unit === "pct") { input.min = 35; input.max = 100; }
-      else if (ex.unit === "score") { input.min = 1; input.max = 800; }
-      else { input.min = 1; input.max = 1500000; }
-    }
-
-    function goToStep(step) {
-      document.getElementById("step1").classList.toggle("hidden", step !== 1);
-      document.getElementById("step2").classList.toggle("hidden", step !== 2);
-      document.getElementById("step3").classList.toggle("hidden", step !== 3);
-
-      ["pill1", "pill2", "pill3"].forEach((pid, idx) => {
-        const el = document.getElementById(pid);
-        el.classList.remove("active", "done");
-        if (idx + 1 < step) el.classList.add("done");
-        else if (idx + 1 === step) el.classList.add("active");
-      });
-    }
-
-    function calcChance(userVal, cutoff, unit) {
-      if (unit === "rank") {
-        // lower is better
-        const ratio = userVal / cutoff;
-        if (ratio <= 0.65) return { pct: 95, label: "Safe", cls: "badge-safe", color: "#15803d" };
-        if (ratio <= 0.88) return { pct: 85, label: "Safe", cls: "badge-safe", color: "#15803d" };
-        if (ratio <= 1.00) return { pct: 72, label: "Moderate", cls: "badge-mod", color: "#d97706" };
-        if (ratio <= 1.12) return { pct: 54, label: "Moderate", cls: "badge-mod", color: "#d97706" };
-        if (ratio <= 1.30) return { pct: 32, label: "Ambitious", cls: "badge-amb", color: "#2563eb" };
-        return null;
-      } else {
-        // higher is better (pct or CUET score)
-        const diff = userVal - cutoff;
-        const scale = unit === "pct" ? 1 : 8; // 1% ≈ 8 marks in 800-scale CUET
-        if (diff >= 5 * scale) return { pct: 95, label: "Safe", cls: "badge-safe", color: "#15803d" };
-        if (diff >= 2 * scale) return { pct: 85, label: "Safe", cls: "badge-safe", color: "#15803d" };
-        if (diff >= 0) return { pct: 72, label: "Moderate", cls: "badge-mod", color: "#d97706" };
-        if (diff >= -3 * scale) return { pct: 52, label: "Moderate", cls: "badge-mod", color: "#d97706" };
-        if (diff >= -7 * scale) return { pct: 30, label: "Ambitious", cls: "badge-amb", color: "#2563eb" };
-        return null;
-      }
-    }
-
-    function formatCutoff(val, unit) {
-      if (unit === "rank") return "Rank " + val.toLocaleString("en-IN");
-      if (unit === "pct") return val + "% Boards";
-      return val + " / 800";
-    }
-
-    function generateList(e) {
-      e.preventDefault();
-      if (!selectedUni) return;
-
-      const examVal = document.getElementById("examType").value;
-      const ex = selectedUni.exams.find(x => x.value === examVal);
-      const userVal = parseFloat(document.getElementById("scoreInput").value);
-      const category = document.getElementById("category").value;
-      const branch = document.getElementById("branch").value;
-      const city = document.getElementById("city").value;
-      const budget = parseInt(document.getElementById("budget").value, 10);
-
-      document.getElementById("cutoffColHeader").textContent =
-        ex.unit === "rank" ? "Prev. Closing Rank" : (ex.unit === "pct" ? "Prev. Cutoff (%)" : "Prev. CUET Score");
-
-      document.getElementById("profileSummary").textContent =
-        `${selectedUni.name}  •  Exam: ${ex.label} = ${userVal}  •  Category: ${category}  •  Branch: ${branch === "ALL" ? "All" : branch}`;
-
-      const results = collegeData
-        .filter(d => d.uni === selectedUni.id)
-        .filter(d => d[ex.unit] && d[ex.unit][category] !== undefined)
-        .filter(d => (branch === "ALL" || d.branch === branch))
-        .filter(d => (city === "ALL" || d.city === city))
-        .filter(d => d.fees <= budget)
-        .map(d => {
-          const cutoff = d[ex.unit][category];
-          const ch = calcChance(userVal, cutoff, ex.unit);
-          return ch ? { ...d, cutoff, ...ch } : null;
-        })
-        .filter(Boolean)
-        .sort((a, b) => ex.unit === "rank" ? a.cutoff - b.cutoff : b.cutoff - a.cutoff);
-
-      const safeCount = results.filter(r => r.label === "Safe").length;
-      const modCount = results.filter(r => r.label === "Moderate").length;
-      const ambCount = results.filter(r => r.label === "Ambitious").length;
-
-      document.getElementById("statsGrid").innerHTML = `
-        <div class="stat-box"><div class="num">${results.length}</div><div class="lbl">Matching Options</div></div>
-        <div class="stat-box"><div class="num" style="color:#15803d;">${safeCount}</div><div class="lbl">Safe Choices</div></div>
-        <div class="stat-box"><div class="num" style="color:#d97706;">${modCount}</div><div class="lbl">Moderate Choices</div></div>
-        <div class="stat-box"><div class="num" style="color:#2563eb;">${ambCount}</div><div class="lbl">Ambitious Choices</div></div>
-      `;
-
-      const tbody = document.getElementById("resultsBody");
-      const empty = document.getElementById("emptyState");
-
-      if (results.length === 0) {
-        tbody.innerHTML = "";
-        empty.classList.remove("hidden");
-      } else {
-        empty.classList.add("hidden");
-        tbody.innerHTML = results.map((r, i) => `
-          <tr>
-            <td><strong>#${i + 1}</strong></td>
-            <td><strong>${r.college}</strong></td>
-            <td>${r.branch}</td>
-            <td>${r.city} <span style="color:#64748b;font-size:0.82rem;">(${r.type})</span></td>
-            <td>₹${r.fees.toLocaleString("en-IN")}</td>
-            <td>${formatCutoff(r.cutoff, ex.unit)}</td>
-            <td>
-              <div class="chance-bar">
-                <div class="bar-bg"><div class="bar-fill" style="width:${r.pct}%;background:${r.color};"></div></div>
-                <span>${r.pct}%</span>
-              </div>
-            </td>
-            <td><span class="badge ${r.cls}">${r.label}</span></td>
-          </tr>
-        `).join("");
-      }
-
-      goToStep(3);
-    }
-
-    document.getElementById("examType").addEventListener("change", updateScoreField);
-    document.getElementById("fillSampleBtn").addEventListener("click", updateScoreField);
-    document.getElementById("rankForm").addEventListener("submit", generateList);
-
-    renderUniCards();
-  </script>
-</body>
-</html>
+const more=[["HSTES Haryana","JEE Main / 12th"],["REAP Rajasthan","JEE Main / 12th"],["PTU Punjab","JEE Main / 12th"],["HPTU Himachal","JEE Main / HPCET"],["UTU Uttarakhand","JEE Main / CUET"],["JKBOPEE Jammu & Kashmir","JKCET"],["UGEAC Bihar","JEE Main"],["MP DTE","JEE Main"],["BHU","CUET UG"],["Allahabad University","CUET UG"],["Jamia Millia Islamia","JEE Main / CUET"],["AMU Aligarh","University entrance"]];
+let uni,ex,me={},list=[],saved=[];
+const $=id=>document.getElementById(id);
+function show(n,h){$('v').innerHTML=h;[...$('path').children].forEach((e,i)=>e.className=i<=n?'on':'');scrollTo({top:0,behavior:'smooth'})}
+function home(){show(0,'<h2>Which counselling?</h2><div class="grid">'+counsellings.map((c,i)=>`<button class="pick" onclick="pickUni(${i})"><h3>${c.name}</h3><small>${c.desc}</small></button>`).join('')+'</div><h2>Cutoff data not added yet</h2><div class="grid">'+more.map(m=>`<div class="pick"><b>${m[0]}</b><small>${m[1]}</small></div>`).join('')+'</div>')}
+function pickUni(i){uni=counsellings[i];exams()}
+const opts=()=>uni.exams.filter(e=>!(uni.id==='DU'&&e.value==='BOARDS'));
+function exams(){show(1,`<h2>${uni.name}: which exam did you take?</h2><div class="grid">${opts().map((e,i)=>`<button class="pick" onclick="pickEx(${i})">${e.label}</button>`).join('')}</div><div class="row"><button onclick="home()">Back</button></div>`)}
+function pickEx(i){ex=opts()[i];details()}
+const key=()=>ex.unit;
+const rows=()=>collegeData.filter(d=>d.uni===uni.id&&d[key()]);
+const sel=(id,a)=>`<select id="${id}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
+function details(){const d=rows(),u=k=>[...new Set(d.map(x=>x[k]))].sort();
+show(2,`<h2>Enter your details</h2><form onsubmit="search(event)"><div class="grid">
+<label>Name<input id="nm" placeholder="Optional"></label>
+<label>${ex.label}<input id="val" type="number" step="any" required min="${ex.unit==='score'?0:1}" max="${ex.unit==='pct'?100:ex.unit==='score'?800:2000000}" placeholder="${ex.placeholder}"></label>
+<label>Category${sel('cat',Object.keys(d[0]?.[key()]||{GEN:0}))}</label>
+<label>Branch / course${sel('br',['All',...u('branch')])}</label>
+<label>City${sel('city',['All',...u('city')])}</label>
+<label>Maximum yearly fees (₹)<input id="fee" type="number" min="0" placeholder="No limit"></label></div>
+<div class="row"><button type="button" onclick="exams()">Back</button><button class="go">Find colleges</button></div></form>`)}
+function chance(v,c){const x=ex.unit==='rank'?(1-v/c)*8:(v-c)/(ex.unit==='pct'?2:15);return Math.round(Math.min(95,100/(1+Math.exp(-x))))}
+function search(e){e.preventDefault();const v=+$('val').value,br=$('br').value,ct=$('city').value,f=+$('fee').value||Infinity;me={cat:$('cat').value,name:$('nm').value};
+list=rows().filter(d=>(br==='All'||d.branch===br)&&(ct==='All'||d.city===ct)&&d.fees<=f).map(d=>({...d,p:chance(v,d[key()][me.cat])})).filter(d=>d.p>=5).sort((a,b)=>b.p-a.p);saved=[];results()}
+function card(d,btn){const [t,c]=d.p>=70?['Safe','safe']:d.p>=40?['Moderate','mod']:['Dream','dream'];return `<article style="--c:var(--${c});--p:${d.p}"><div class="ring"><b>${d.p}%</b></div><div><h3>${d.college}</h3><p>${d.branch}, ${d.city}. ${d.type}, ₹${d.fees.toLocaleString('en-IN')}/year</p><em>${t}</em> <small>Estimated closing ${ex.unit}: ${d[key()][me.cat].toLocaleString('en-IN')}</small></div><div>${btn}</div></article>`}
+function results(){show(3,`<h2 id="t"></h2>${list.length?list.map((d,i)=>card(d,`<button onclick="add(${i})">${saved.includes(d)?'Added':'Add'}</button>`)).join(''):'<p>No matches found. Try changing the branch, city or fees filter.</p>'}
+${saved.length?'<h2>My preference list</h2>'+saved.map((d,i)=>`<b>Choice ${i+1}</b>`+card(d,`<button aria-label="Move up" onclick="move(${i},-1)">↑</button> <button aria-label="Move down" onclick="move(${i},1)">↓</button> <button onclick="del(${i})">Remove</button>`)).join(''):''}
+<div class="row"><button onclick="details()">Edit details</button><button onclick="home()">New counselling</button><button class="go" onclick="print()">Print / PDF</button></div>`);$('t').textContent=(me.name?me.name+', ':'')+list.length+' options found'}
+const redraw=()=>{const y=scrollY;results();scrollTo({top:y,behavior:'instant'})};
+function add(i){if(!saved.includes(list[i]))saved.push(list[i]);redraw()}
+function move(i,s){const j=i+s;if(saved[j]){[saved[i],saved[j]]=[saved[j],saved[i]];redraw()}}
+function del(i){saved.splice(i,1);redraw()}
+home();
+</script></body></html>
