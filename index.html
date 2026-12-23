@@ -30,9 +30,62 @@ section{animation:in .3s}@keyframes in{from{opacity:0}}
 @media(max-width:560px){article{grid-template-columns:76px 1fr}article>div:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media print{#path,button,.row{display:none}}
+
+/* v2 */
+body{background:radial-gradient(900px 500px at 100% 0,rgba(124,92,255,.16),transparent),var(--bg);min-height:100vh}
+main{max-width:1040px}
+.top{font:700 1.3rem Sora,system-ui,sans-serif;display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.top i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6a4dff,#ff5c9d)}
+.hero{display:none;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;padding:44px;border-radius:28px;background:linear-gradient(130deg,#17124f,#3b2bb5 60%,#8b3fc7);color:#fff}
+.home .hero{display:grid}
+.hero h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.03em}.hero p{color:#dcd8ff;margin-top:14px;font-size:1.1rem}
+.demo{background:#fff;color:#17184a;border-radius:18px;padding:18px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(5,0,40,.45)}
+.demo div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e6e6f5}.demo b{color:#0d7a52}.demo div+div b{color:#a65f00}.demo div+div+div b{color:#b3265e}
+#path{gap:6px}#path span{border-radius:3px}
+.pick{border-radius:18px;padding:20px;box-shadow:0 6px 18px rgba(40,30,120,.08)}
+.pick:is(button):hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(61,55,201,.22)}
+.pick i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;margin-bottom:12px;background:linear-gradient(135deg,#6a4dff,#ff5c9d);color:#fff;font:700 .85rem Sora,sans-serif}
+div.pick{border-style:dashed;box-shadow:none}
+form{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 14px 40px rgba(40,30,120,.12)}
+input,select{width:100%}
+.go{background:linear-gradient(100deg,#5a3df0,#a23fc0);color:#fff;border:0;padding:13px 26px}
+article{border-radius:18px;border-left:6px solid var(--c);box-shadow:0 8px 22px rgba(40,30,120,.08)}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:26px}.demo{transform:none}}
+
+/* v3 */
+@property --p{syntax:'<number>';inherits:true;initial-value:0}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero::before,.hero::after{content:'';position:absolute;z-index:-1;width:340px;height:340px;border-radius:50%;filter:blur(60px);opacity:.65;animation:drift 9s ease-in-out infinite alternate}
+.hero::before{background:#ff4f9a;top:-150px;left:35%}.hero::after{background:#19c8e8;bottom:-190px;left:-80px;animation-delay:-4s}
+@keyframes drift{to{transform:translate(90px,50px) scale(1.25)}}
+.art{width:100%;max-width:230px;display:block;margin:0 auto -18px;animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-12px)}}
+#v>*,#v .grid>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
+#v article{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
+#v article:nth-of-type(2),#v .grid>:nth-child(2){animation-delay:.08s}#v article:nth-of-type(3),#v .grid>:nth-child(3){animation-delay:.16s}#v article:nth-of-type(4),#v .grid>:nth-child(4){animation-delay:.24s}#v article:nth-of-type(n+5),#v .grid>:nth-child(n+5){animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.ring{animation:fill 1.3s ease-out .2s backwards}@keyframes fill{from{--p:0}}
+#v.still *{animation:none!important}
+article{transition:transform .25s,box-shadow .25s}article:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(61,55,201,.18)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stats div{padding:14px;border-radius:16px;background:var(--card);border-bottom:4px solid var(--c);text-align:center}.stats b{display:block;font:700 1.8rem Sora,sans-serif;color:var(--c)}
+#load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:linear-gradient(135deg,#17124f,#5a2fb0);color:#fff;font:700 1.2rem Sora,sans-serif;opacity:0;visibility:hidden;transition:.45s}
+#load.on{opacity:1;visibility:visible}
+#load i{width:74px;height:74px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:#ff6fae;border-right-color:#3fd9f0;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,#v *{animation:none!important}}
+@media print{#load,.hero{display:none!important}}
+.badge{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:10px;vertical-align:middle;color:#fff;font-size:.72rem;object-fit:contain}
+#theme{margin-left:auto;font-size:.9rem;padding:6px 12px}
+dialog{margin:auto;max-width:min(680px,94vw);border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink);overflow:auto}dialog::backdrop{background:rgba(10,8,40,.6)}
+td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+:root[data-t=dark]{--bg:#10112b;--card:#1a1c3d;--ink:#eef0ff;--mute:#a7abd0;--line:#31345f;--brand:#8c87ff;color-scheme:dark}
+:root[data-t=light]{--bg:#eef1fb;--card:#fff;--ink:#17184a;--mute:#5d6085;--line:#d9dcf0;--brand:#3d37c9;color-scheme:light}
 </style></head><body><main>
-<h1>RankPath</h1><p>Choose your counselling, enter your marks and build your preference list.</p>
+<div class="top"><i></i>RankPath<button id="theme" onclick="theme()">Light / Dark</button></div><header class="hero"><div><h1>Know your college chances before you fill choices</h1><p>Choose your counselling, enter your marks and build your preference list.</p></div><div><svg class="art" viewBox="0 0 220 130" aria-hidden="true"><path fill="#fff" d="M30 60L110 22l80 38z"/><path fill="#cfc8ff" d="M40 62h140v10H40zM35 112h150v12H35z"/><path fill="#fff" d="M50 76h16v34H50zm35 0h16v34H85zm34 0h16v34h-16zm35 0h16v34h-16z"/><circle cx="110" cy="46" r="8" fill="#ff5c9d"/><path fill="#ffd166" d="M150 18l30-12 30 12-30 12zM166 27v11q14 9 28 0V27l-14 6z"/></svg><div class="demo" aria-label="Sample result"><small>Sample result</small><div>College A, CSE<b>82%</b></div><div>College B, IT<b>54%</b></div><div>College C, CSE<b>21%</b></div></div></div></header>
 <nav id="path"><span>Counselling</span><span>Exam</span><span>Details</span><span>Colleges</span></nav>
+<details class="pick"><summary>Counselling guide</summary><p><b>Freeze:</b> accept your seat and leave later upgrades. <b>Float:</b> accept it but stay open to a higher choice anywhere. <b>Slide:</b> stay open to a higher branch in the same college. Rules differ by counselling, so read the official brochure.</p><p><b>Keep ready:</b> rank card, 10th and 12th marksheets, ID proof, photos, and category and domicile certificates if they apply.</p></details><dialog id="box"></dialog>
+<div id="load" role="status"><i></i><span id="msg"></span></div>
 <section id="v" aria-live="polite"></section>
 <p style="margin-top:30px"><small>Cutoffs and chances are demo estimates, not official data. Always check the official counselling website before filling your choices.</small></p>
 <p><small>Built by Devansh Kumar, Dev Sharma &amp; Ayush Pal</small></p>
@@ -162,8 +215,23 @@ const counsellings = [
 const more=[["HSTES Haryana","JEE Main / 12th"],["REAP Rajasthan","JEE Main / 12th"],["PTU Punjab","JEE Main / 12th"],["HPTU Himachal","JEE Main / HPCET"],["UTU Uttarakhand","JEE Main / CUET"],["JKBOPEE Jammu & Kashmir","JKCET"],["UGEAC Bihar","JEE Main"],["MP DTE","JEE Main"],["BHU","CUET UG"],["Allahabad University","CUET UG"],["Jamia Millia Islamia","JEE Main / CUET"],["AMU Aligarh","University entrance"]];
 let uni,ex,me={},list=[],saved=[];
 const $=id=>document.getElementById(id);
-function show(n,h){$('v').innerHTML=h;[...$('path').children].forEach((e,i)=>e.className=i<=n?'on':'');scrollTo({top:0,behavior:'smooth'})}
-function home(){show(0,'<h2>Which counselling?</h2><div class="grid">'+counsellings.map((c,i)=>`<button class="pick" onclick="pickUni(${i})"><h3>${c.name}</h3><small>${c.desc}</small></button>`).join('')+'</div><h2>Cutoff data not added yet</h2><div class="grid">'+more.map(m=>`<div class="pick"><b>${m[0]}</b><small>${m[1]}</small></div>`).join('')+'</div>')}
+
+const LOGOS={}; // add your own files, e.g. {"HBTU Kanpur":"logos/hbtu.png"}
+function badge(n){if(LOGOS[n])return `<img class="badge" src="${LOGOS[n]}" alt="">`;const h=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;return `<span class="badge" style="background:hsl(${h} 60% 42%)">${n.split(/[ (]/)[0].slice(0,4)}</span>`}
+function theme(){const r=document.documentElement,d=r.dataset.t?r.dataset.t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.t=d?'light':'dark'}
+let cmp=[];
+const id=d=>d.college+'|'+d.branch,store=()=>'rp:'+uni.id+':'+ex.unit+':'+me.cat;
+const keep=()=>{try{localStorage.setItem(store(),JSON.stringify(saved))}catch{}};
+const old=()=>{try{return JSON.parse(localStorage.getItem(store()))||[]}catch{return[]}};
+function pop(h){$('box').innerHTML=h+'<div class="row"><button onclick="$(\'box\').close()">Close</button></div>';$('box').showModal()}
+function info(i){const d=list[i];pop(`<h2>${badge(d.college)}${d.college}</h2><p>${d.branch}, ${d.city}. ${d.type}. Fees about ₹${d.fees.toLocaleString('en-IN')} a year (demo figure).</p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(d.college+' official website placements')}">Search official website and placements</a></p>`)}
+function compare(i){const k=cmp.indexOf(list[i]);k<0?cmp.length<3&&cmp.push(list[i]):cmp.splice(k,1);redraw()}
+function table(){const r=(n,f)=>`<tr><th>${n}</th>${cmp.map(d=>`<td>${f(d)}</td>`).join('')}</tr>`;pop('<h2>Compare colleges</h2><table>'+r('College',d=>d.college)+r('Branch',d=>d.branch)+r('City',d=>d.city)+r('Type',d=>d.type)+r('Fees / year',d=>'₹'+d.fees.toLocaleString('en-IN'))+r('Chance',d=>d.p+'%')+r('Est. closing',d=>d[key()][me.cat].toLocaleString('en-IN'))+'</table>')}
+function arrange(){saved.sort((a,b)=>a.p-b.p);keep();redraw()}
+let from;function drop(i){if(from!=null){saved.splice(i,0,...saved.splice(from,1));from=null;keep();redraw()}}
+function share(){window.open('https://wa.me/?text='+encodeURIComponent('My RankPath list (demo estimates)\n'+saved.map((d,i)=>`${i+1}. ${d.college}, ${d.branch}`).join('\n')))}
+function show(n,h){if(n!==3)$('v').classList?.remove('still');document.body?.classList.toggle('home',n===0);$('v').innerHTML=h;[...$('path').children].forEach((e,i)=>e.className=i<=n?'on':'');scrollTo({top:0,behavior:'smooth'})}
+function home(){show(0,'<h2>Which counselling?</h2><div class="grid">'+counsellings.map((c,i)=>`<button class="pick" onclick="pickUni(${i})"><i>${c.id.slice(0,3)}</i><h3>${c.name}</h3><small>${c.desc}</small></button>`).join('')+'</div><h2>Cutoff data not added yet</h2><div class="grid">'+more.map(m=>`<div class="pick"><b>${m[0]}</b><small>${m[1]}</small></div>`).join('')+'</div>')}
 function pickUni(i){uni=counsellings[i];exams()}
 const opts=()=>uni.exams.filter(e=>!(uni.id==='DU'&&e.value==='BOARDS'));
 function exams(){show(1,`<h2>${uni.name}: which exam did you take?</h2><div class="grid">${opts().map((e,i)=>`<button class="pick" onclick="pickEx(${i})">${e.label}</button>`).join('')}</div><div class="row"><button onclick="home()">Back</button></div>`)}
@@ -177,19 +245,24 @@ show(2,`<h2>Enter your details</h2><form onsubmit="search(event)"><div class="gr
 <label>${ex.label}<input id="val" type="number" step="any" required min="${ex.unit==='score'?0:1}" max="${ex.unit==='pct'?100:ex.unit==='score'?800:2000000}" placeholder="${ex.placeholder}"></label>
 <label>Category${sel('cat',Object.keys(d[0]?.[key()]||{GEN:0}))}</label>
 <label>Branch / course${sel('br',['All',...u('branch')])}</label>
+<label>Gender${sel('gen',['Male','Female','Other'])}</label>
 <label>City${sel('city',['All',...u('city')])}</label>
 <label>Maximum yearly fees (₹)<input id="fee" type="number" min="0" placeholder="No limit"></label></div>
 <div class="row"><button type="button" onclick="exams()">Back</button><button class="go">Find colleges</button></div></form>`)}
 function chance(v,c){const x=ex.unit==='rank'?(1-v/c)*8:(v-c)/(ex.unit==='pct'?2:15);return Math.round(Math.min(95,100/(1+Math.exp(-x))))}
 function search(e){e.preventDefault();const v=+$('val').value,br=$('br').value,ct=$('city').value,f=+$('fee').value||Infinity;me={cat:$('cat').value,name:$('nm').value};
-list=rows().filter(d=>(br==='All'||d.branch===br)&&(ct==='All'||d.city===ct)&&d.fees<=f).map(d=>({...d,p:chance(v,d[key()][me.cat])})).filter(d=>d.p>=5).sort((a,b)=>b.p-a.p);saved=[];results()}
-function card(d,btn){const [t,c]=d.p>=70?['Safe','safe']:d.p>=40?['Moderate','mod']:['Dream','dream'];return `<article style="--c:var(--${c});--p:${d.p}"><div class="ring"><b>${d.p}%</b></div><div><h3>${d.college}</h3><p>${d.branch}, ${d.city}. ${d.type}, ₹${d.fees.toLocaleString('en-IN')}/year</p><em>${t}</em> <small>Estimated closing ${ex.unit}: ${d[key()][me.cat].toLocaleString('en-IN')}</small></div><div>${btn}</div></article>`}
-function results(){show(3,`<h2 id="t"></h2>${list.length?list.map((d,i)=>card(d,`<button onclick="add(${i})">${saved.includes(d)?'Added':'Add'}</button>`)).join(''):'<p>No matches found. Try changing the branch, city or fees filter.</p>'}
-${saved.length?'<h2>My preference list</h2>'+saved.map((d,i)=>`<b>Choice ${i+1}</b>`+card(d,`<button aria-label="Move up" onclick="move(${i},-1)">↑</button> <button aria-label="Move down" onclick="move(${i},1)">↓</button> <button onclick="del(${i})">Remove</button>`)).join(''):''}
-<div class="row"><button onclick="details()">Edit details</button><button onclick="home()">New counselling</button><button class="go" onclick="print()">Print / PDF</button></div>`);$('t').textContent=(me.name?me.name+', ':'')+list.length+' options found'}
-const redraw=()=>{const y=scrollY;results();scrollTo({top:y,behavior:'instant'})};
-function add(i){if(!saved.includes(list[i]))saved.push(list[i]);redraw()}
-function move(i,s){const j=i+s;if(saved[j]){[saved[i],saved[j]]=[saved[j],saved[i]];redraw()}}
-function del(i){saved.splice(i,1);redraw()}
+list=rows().filter(d=>(br==='All'||d.branch===br)&&(ct==='All'||d.city===ct)&&d.fees<=f&&($('gen').value==='Female'||!d.college.includes('Women'))).map(d=>({...d,p:chance(v,d[key()][me.cat])})).filter(d=>d.p>=5).sort((a,b)=>b.p-a.p);cmp=[];saved=old();loading()}
+function loading(){const quick=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches;if(quick)return results();
+$('load').classList?.add('on');$('msg').textContent='Checking your eligibility';
+setTimeout(()=>$('msg').textContent='Matching colleges and branches',700);
+setTimeout(()=>{results();$('load').classList?.remove('on')},1500)}
+function card(d,btn){const [t,c]=d.p>=70?['Safe','safe']:d.p>=40?['Moderate','mod']:['Dream','dream'];return `<article style="--c:var(--${c});--p:${d.p}"><div class="ring"><b>${d.p}%</b></div><div><h3>${badge(d.college)}${d.college}</h3><p>${d.branch}, ${d.city}. ${d.type}, ₹${d.fees.toLocaleString('en-IN')}/year</p><em>${t}</em> <small>Estimated closing ${ex.unit}: ${d[key()][me.cat].toLocaleString('en-IN')}</small></div><div>${btn}</div></article>`}
+function results(){show(3,`<h2 id="t"></h2><div class="stats">${[['Safe','safe',70,101],['Moderate','mod',40,70],['Dream','dream',0,40]].map(g=>`<div style="--c:var(--${g[1]})"><b>${list.filter(d=>d.p>=g[2]&&d.p<g[3]).length}</b>${g[0]}</div>`).join('')}</div>${list.length?list.map((d,i)=>card(d,`<button onclick="add(${i})">${saved.some(x=>id(x)===id(d))?'Added':'Add'}</button> <button onclick="compare(${i})">${cmp.includes(d)?'Selected':'Compare'}</button> <button onclick="info(${i})">Details</button>`)).join(''):'<p>No matches found. Try changing the branch, city or fees filter.</p>'}
+${saved.length?'<h2>My preference list</h2><div class="row"><button onclick="arrange()">Auto arrange: Dream first</button><button onclick="share()">Share on WhatsApp</button></div><p>Drag on a computer, or use the arrows.</p>'+saved.map((d,i)=>`<div draggable="true" ondragstart="from=${i}" ondragover="event.preventDefault()" ondrop="drop(${i})"><b>Choice ${i+1}</b>`+card(d,`<button aria-label="Move up" onclick="move(${i},-1)">↑</button> <button aria-label="Move down" onclick="move(${i},1)">↓</button> <button onclick="del(${i})">Remove</button>`)+'</div>').join(''):''}
+<div class="row">${cmp.length>1?'<button class="go" onclick="table()">Compare selected</button>':''}<button onclick="details()">Edit details</button><button onclick="home()">New counselling</button><button class="go" onclick="print()">Print / PDF</button></div>`);$('t').textContent=(me.name?me.name+', ':'')+list.length+' options found'}
+const redraw=()=>{const y=scrollY;$('v').classList?.add('still');results();scrollTo({top:y,behavior:'instant'})};
+function add(i){if(!saved.some(x=>id(x)===id(list[i])))saved.push(list[i]);keep();redraw()}
+function move(i,s){const j=i+s;if(saved[j]){[saved[i],saved[j]]=[saved[j],saved[i]];keep();redraw()}}
+function del(i){saved.splice(i,1);keep();redraw()}
 home();
 </script></body></html>
