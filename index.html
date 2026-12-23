@@ -145,7 +145,7 @@ td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
       <div>
         <div class="hero-tag">✨ Smart Counselling Predictor</div>
         <h1>Know your college chances before you fill choices</h1>
-        <p>Compare UPTAC, JAC Delhi, DU CSAS, JoSAA/CSAB &amp; IPU cutoffs, test your rank or percentile, and build a smart preference list in minutes.</p>
+        <p>Compare UPTAC, JAC Delhi, DU CSAS, JoSAA/CSAB &amp; IPU options using demo cutoff data, test your rank or percentile, and build a smart preference list in minutes.</p>
         <div class="hero-cta">
           <button class="btn-start" onclick="startApp()">Let's Get Started →</button>
         </div>
@@ -155,7 +155,7 @@ td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
         <div class="demo" aria-label="Sample result">
           <div class="demo-head">
             <span>Sample Preview</span>
-            <span class="demo-live">Live Estimate</span>
+            <span class="demo-live">Demo Data</span>
           </div>
           <div class="demo-row">
             <div class="demo-name"><b>College A</b><small>Computer Science (CSE)</small></div>
@@ -181,8 +181,8 @@ td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
       </div>
       <div class="feat">
         <i>🏛️</i>
-        <h3>Home State &amp; Quota</h3>
-        <p>Automatic adjustment for domicile state and Female supernumerary seat pools.</p>
+        <h3>What-If Simulator</h3>
+        <p>Slide your rank or marks and see how your chances change.</p>
       </div>
       <div class="feat">
         <i>📋</i>
@@ -362,43 +362,24 @@ const sel = (sid,a) => `<select id="${sid}">${a.map(x=>`<option>${x}</option>`).
 
 function pop(h){$('box').innerHTML=h+'<div class="row"><button onclick="$(\'box\').close()">Close</button></div>';$('box').showModal()}
 
-function trendChart(base, unit){
-  const yrs = unit === 'rank'
-    ? [{y:'2024', v:Math.round(base*0.92)}, {y:'2025', v:Math.round(base*0.97)}, {y:'2026*', v:base}]
-    : [{y:'2024', v:+(base+(unit==='pct'?1.5:12)).toFixed(1)}, {y:'2025', v:+(base+(unit==='pct'?0.5:5)).toFixed(1)}, {y:'2026*', v:base}];
-  const vals = yrs.map(d=>d.v), max = Math.max(...vals), min = Math.min(...vals)*0.85;
-  const bars = yrs.map((d,i)=>{
-    const h = Math.max(18, Math.round(((d.v - min) / (max - min || 1)) * 70));
-    const x = 45 + i*100;
-    const label = unit==='pct' ? d.v+'%' : d.v.toLocaleString('en-IN');
-    return `<rect x="${x}" y="${95-h}" width="52" height="${h}" rx="8" fill="${i===2?'#5a3df0':'#94a3b8'}"/>
-      <text x="${x+26}" y="${89-h}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${label}</text>
-      <text x="${x+26}" y="114" text-anchor="middle" font-size="12" fill="currentColor">${d.y}</text>`;
-  }).join('');
-  return `<div style="margin:14px 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
-    <small style="font-weight:600;display:block;margin-bottom:6px">Estimated 3-Year Closing ${unit.toUpperCase()} Trend</small>
-    <svg viewBox="0 0 340 125" style="width:100%;max-width:340px;display:block;margin:auto">${bars}</svg>
-  </div>`;
-}
-
 function info(i){
   const d = list[i];
   const adj = d.adjCutoff;
   pop(`<h2>${badge(d.college)}${d.college}</h2>
     <p style="margin-top:6px"><b>${d.branch}</b> • ${d.city} • ${d.type} • Fees: <b>₹${d.fees.toLocaleString('en-IN')}/year</b></p>
-    <p style="margin-top:4px"><small>Your estimated chance: <b>${d.p}%</b> • Adjusted closing ${ex.unit}: <b>${adj.toLocaleString('en-IN')}</b>${d.quotaNote?` (${d.quotaNote})`:''}</small></p>
-    ${trendChart(adj, ex.unit)}
+    <p style="margin-top:4px"><small>Your estimated chance: <b>${d.p}%</b> • Estimated closing ${ex.unit}: <b>${adj.toLocaleString('en-IN')}</b>${d.quotaNote?` (${d.quotaNote})`:''}</small></p>
+    
     <p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(d.college+' official website placements')}">Search official website and placements ↗</a></p>`);
 }
 
-function compare(i){const k=cmp.indexOf(list[i]);k<0?cmp.length<3&&cmp.push(list[i]):cmp.splice(k,1);redraw()}
-function table(){const r=(n,f)=>`<tr><th>${n}</th>${cmp.map(d=>`<td>${f(d)}</td>`).join('')}</tr>`;pop('<h2>Compare colleges</h2><table>'+r('College',d=>d.college)+r('Branch',d=>d.branch)+r('City',d=>d.city)+r('Type',d=>d.type)+r('Fees / year',d=>'₹'+d.fees.toLocaleString('en-IN'))+r('Chance',d=>d.p+'%')+r('Adj. closing',d=>d.adjCutoff.toLocaleString('en-IN'))+'</table>')}
+function compare(i){const k=cmp.findIndex(x=>id(x)===id(list[i]));k<0?cmp.length<3&&cmp.push(list[i]):cmp.splice(k,1);redraw()}
+function table(){const r=(n,f)=>`<tr><th>${n}</th>${cmp.map(d=>`<td>${f(d)}</td>`).join('')}</tr>`;pop('<h2>Compare colleges</h2><table>'+r('College',d=>d.college)+r('Branch',d=>d.branch)+r('City',d=>d.city)+r('Type',d=>d.type)+r('Fees / year',d=>'₹'+d.fees.toLocaleString('en-IN'))+r('Chance',d=>d.p+'%')+r('Est. closing',d=>d.adjCutoff.toLocaleString('en-IN'))+'</table>')}
 function arrange(){saved.sort((a,b)=>a.p-b.p);keep();redraw()}
 let from;function drop(i){if(from!=null){saved.splice(i,0,...saved.splice(from,1));from=null;keep();redraw()}}
 function share(){window.open('https://wa.me/?text='+encodeURIComponent('My RankPath list (demo estimates)\n'+saved.map((d,i)=>`${i+1}. ${d.college}, ${d.branch} (${d.p}%)`).join('\n')))}
 
 function exportCSV(){
-  const header = ['Choice #','College','Branch','City','Type','Annual Fees (INR)','Estimated Chance (%)','Status','Adjusted Cutoff'];
+  const header = ['Choice #','College','Branch','City','Type','Annual Fees (INR)','Estimated Chance (%)','Status','Estimated Cutoff'];
   const sourceList = saved.length ? saved : list;
   const csvRows = sourceList.map((d,i)=>[
     i+1, `"${d.college}"`, `"${d.branch}"`, `"${d.city}"`, d.type, d.fees, d.p,
@@ -471,26 +452,11 @@ function details(){
     <label>Name<input id="nm" placeholder="Optional"></label>
     <label><span id="valLbl">${ex.label}</span><input id="val" type="number" step="any" required min="${ex.unit==='score'?0:1}" max="${ex.unit==='pct'?100:ex.unit==='score'?800:2000000}" placeholder="${ex.placeholder}"><small id="convHint" style="font-weight:400"></small></label>
     <label>Category${sel('cat',Object.keys(d[0]?.[key()]||{GEN:0}))}</label>
-    <label>Home State / Domicile${sel('hs',['Other','UP','Delhi','Haryana','Rajasthan','Punjab','Uttarakhand'])}</label>
-    <label>Branch / course${sel('br',['All',...u('branch')])}</label>
+        <label>Branch / course${sel('br',['All',...u('branch')])}</label>
     <label>Gender${sel('gen',['Male','Female','Other'])}</label>
     <label>City${sel('city',['All',...u('city')])}</label>
     <label>Maximum yearly fees (₹)${feeSelect}</label></div>
     <div class="row"><button type="button" onclick="exams()">Back</button><button class="go">Find colleges</button></div></form>`);
-}
-
-function adjustCutoff(base, uniObj, hs, gender, unit){
-  let mult = 1, notes = [];
-  if(uniObj.homeState && uniObj.homeState !== 'Other' && hs === uniObj.homeState){
-    mult *= unit==='rank' ? 1.18 : 0.96;
-    notes.push(hs + ' Home State');
-  }
-  if(gender === 'Female' && ['UPTAC','JAC','CSAB','IPU'].includes(uniObj.id)){
-    mult *= unit==='rank' ? 1.15 : 0.97;
-    notes.push('Female Pool');
-  }
-  const adj = unit==='rank' ? Math.round(base * mult) : +(base * mult).toFixed(1);
-  return { adj, quotaNote: notes.join(' + ') };
 }
 
 function chance(v, c){
@@ -502,8 +468,8 @@ function computeList(v){
   return rows()
     .filter(d=>(me.br==='All'||d.branch===me.br)&&(me.ct==='All'||d.city===me.ct)&&d.fees<=me.f&&(me.gen==='Female'||!d.college.includes('Women')))
     .map(d=>{
-      const { adj, quotaNote } = adjustCutoff(d[key()][me.cat], uni, me.hs, me.gen, ex.unit);
-      return {...d, adjCutoff: adj, quotaNote, p: chance(v, adj)};
+      const adj = d[key()][me.cat];
+      return {...d, adjCutoff: adj, p: chance(v, adj)};
     })
     .filter(d=>d.p>=5)
     .sort((a,b)=>b.p-a.p);
@@ -517,53 +483,53 @@ function search(e){
   }
   me = {
     cat: $('cat').value, name: $('nm').value, val: v,
-    hs: $('hs').value, br: $('br').value, ct: $('city').value,
+    br: $('br').value, ct: $('city').value,
     gen: $('gen').value, f: +$('fee').value || Infinity
   };
   list = computeList(me.val);
-  cmp = []; saved = old();
+  cmp = []; saved = old(); refresh();
   loading();
 }
 
+const label = v => ex.unit==='pct' ? v+'%' : ex.unit==='score' ? v+' / 800' : 'Rank '+v.toLocaleString('en-IN');
+function peek(v){$('slideReadout').textContent=label(+v)}
+function refresh(){saved=saved.map(s=>{const d=rows().find(x=>id(x)===id(s));if(!d)return s;const c=d[key()][me.cat];return {...d,adjCutoff:c,p:chance(me.val,c)}});keep();cmp=cmp.map(s=>list.find(x=>id(x)===id(s))).filter(Boolean)}
 function slideVal(newVal){
   me.val = +newVal;
   $('slideReadout').textContent = ex.unit==='pct' ? me.val + '%' : (ex.unit==='score' ? me.val + ' / 800' : 'Rank ' + me.val.toLocaleString('en-IN'));
   list = computeList(me.val);
-  saved = saved.map(s=>{
-    const m = list.find(x=>id(x)===id(s));
-    return m ? {...s, p:m.p, adjCutoff:m.adjCutoff} : s;
-  });
-  redraw();
+  refresh();
+redraw();
 }
 
 function loading(){
   const quick = globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
   if(quick) return results();
   $('load').classList?.add('on'); $('msg').textContent = 'Checking your eligibility';
-  setTimeout(()=>$('msg').textContent='Applying quota & matching branches',700);
+  setTimeout(()=>$('msg').textContent='Matching colleges and branches',700);
   setTimeout(()=>{results();$('load').classList?.remove('on')},1500);
 }
 
 function card(d,btn){
   const [t,c] = d.p>=70 ? ['Safe','safe'] : d.p>=40 ? ['Moderate','mod'] : ['Dream','dream'];
-  return `<article style="--c:var(--${c});--p:${d.p}"><div class="ring"><b>${d.p}%</b></div><div><h3>${badge(d.college)}${d.college}${d.quotaNote?`<span class="quota-tag">${d.quotaNote}</span>`:''}</h3><p>${d.branch}, ${d.city}. ${d.type}, ₹${d.fees.toLocaleString('en-IN')}/year</p><em>${t}</em> <small>Adj. closing ${ex.unit}: ${d.adjCutoff.toLocaleString('en-IN')}</small></div><div>${btn}</div></article>`;
+  return `<article style="--c:var(--${c});--p:${d.p}"><div class="ring"><b>${d.p}%</b></div><div><h3>${badge(d.college)}${d.college}${d.quotaNote?`<span class="quota-tag">${d.quotaNote}</span>`:''}</h3><p>${d.branch}, ${d.city}. ${d.type}, ₹${d.fees.toLocaleString('en-IN')}/year</p><em>${t}</em> <small>Est. closing ${ex.unit}: ${d.adjCutoff.toLocaleString('en-IN')}</small></div><div>${btn}</div></article>`;
 }
 
 function results(){
-  const sMin = ex.unit==='rank'?1000:(ex.unit==='pct'?50:200);
+  const sMin = ex.unit==='rank'?1:(ex.unit==='pct'?50:200);
   const sMax = ex.unit==='rank'?450000:(ex.unit==='pct'?100:800);
-  const sStep = ex.unit==='rank'?1000:(ex.unit==='pct'?0.5:5);
+  const sStep = ex.unit==='rank'?1:(ex.unit==='pct'?0.5:5);
   const readout = ex.unit==='pct' ? me.val + '%' : (ex.unit==='score' ? me.val + ' / 800' : 'Rank ' + me.val.toLocaleString('en-IN'));
 
   show(3,`<h2 id="t"></h2>
     <div class="slider-box">
       <div class="shead"><span>What-If Simulator — slide your ${ex.unit} to see live chances:</span><span id="slideReadout" style="color:var(--brand)">${readout}</span></div>
-      <input type="range" min="${sMin}" max="${sMax}" step="${sStep}" value="${Math.min(sMax,Math.max(sMin,me.val))}" oninput="slideVal(this.value)">
+      <input type="range" min="${sMin}" max="${sMax}" step="${sStep}" value="${Math.min(sMax,Math.max(sMin,me.val))}" oninput="peek(this.value)" onchange="slideVal(this.value)">
     </div>
     <div class="stats">${[['Safe','safe',70,101],['Moderate','mod',40,70],['Dream','dream',0,40]].map(g=>`<div style="--c:var(--${g[1]})"><b>${list.filter(d=>d.p>=g[2]&&d.p<g[3]).length}</b>${g[0]}</div>`).join('')}</div>
-    ${list.length?list.map((d,i)=>card(d,`<button onclick="add(${i})">${saved.some(x=>id(x)===id(d))?'Added':'Add'}</button> <button onclick="compare(${i})">${cmp.includes(d)?'Selected':'Compare'}</button> <button onclick="info(${i})">Details</button>`)).join(''):'<p>No matches found. Try adjusting the slider, branch, city or fees filter.</p>'}
+    ${list.length?list.map((d,i)=>card(d,`<button onclick="add(${i})">${saved.some(x=>id(x)===id(d))?'Added':'Add'}</button> <button onclick="compare(${i})">${cmp.some(x=>id(x)===id(d))?'Selected':'Compare'}</button> <button onclick="info(${i})">Details</button>`)).join(''):'<p>No matches found. Try adjusting the slider, branch, city or fees filter.</p>'}
     ${saved.length?'<h2>My preference list</h2><div class="row"><button onclick="arrange()">Auto arrange: Dream first</button><button onclick="share()">Share on WhatsApp</button><button onclick="exportCSV()">Export CSV</button></div><p>Drag on a computer, or use the arrows.</p>'+saved.map((d,i)=>`<div draggable="true" ondragstart="from=${i}" ondragover="event.preventDefault()" ondrop="drop(${i})"><b>Choice ${i+1}</b>`+card(d,`<button aria-label="Move up" onclick="move(${i},-1)">↑</button> <button aria-label="Move down" onclick="move(${i},1)">↓</button> <button onclick="del(${i})">Remove</button>`)+'</div>').join(''):''}
-    <div class="row">${cmp.length>1?'<button class="go" onclick="table()">Compare selected</button>':''}<button onclick="exportCSV()">Export CSV</button><button onclick="details()">Edit details</button><button onclick="home()">New counselling</button><button class="go" onclick="print()">Print / PDF</button></div>`);
+    <div class="row">${cmp.length>1?'<button class="go" onclick="table()">Compare selected</button>':''}<button onclick="details()">Edit details</button><button onclick="home()">New counselling</button><button class="go" onclick="print()">Print / PDF</button></div>`);
   $('t').textContent = (me.name?me.name+', ':'') + list.length + ' options found';
 }
 
