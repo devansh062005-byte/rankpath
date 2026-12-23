@@ -1,111 +1,189 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>RankPath: North India counselling preference list</title>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#eef1fb;--card:#fff;--ink:#17184a;--mute:#5d6085;--line:#d9dcf0;--brand:#3d37c9;--safe:#0d7a52;--mod:#a65f00;--dream:#b3265e}
-@media(prefers-color-scheme:dark){:root{--bg:#10112b;--card:#1a1c3d;--ink:#eef0ff;--mute:#a7abd0;--line:#31345f;--brand:#8c87ff;--safe:#4fd3a0;--mod:#ffbb55;--dream:#ff7eae;color-scheme:dark}}
+@media(prefers-color-scheme:dark){:root{--bg:#0d0e24;--card:#171936;--ink:#eef0ff;--mute:#a7abd0;--line:#2d3058;--brand:#8c87ff;--safe:#4fd3a0;--mod:#ffbb55;--dream:#ff7eae;color-scheme:dark}}
 *{box-sizing:border-box;margin:0}
-body{font:16px/1.5 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-main{max-width:920px;margin:auto;padding:28px 16px 60px}
-h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.25}h1{font-size:2rem}h2{font-size:1.35rem;margin:26px 0 14px}
+body{font:16px/1.5 'DM Sans',system-ui,sans-serif;background:radial-gradient(900px 500px at 100% 0,rgba(124,92,255,.16),transparent),var(--bg);color:var(--ink);min-height:100vh}
+main{max-width:1040px;margin:auto;padding:18px 16px 60px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.25}
+h1{font-size:2rem}
+h2{font-size:1.35rem;margin:26px 0 14px}
 p,small{color:var(--mute)}
-#path{display:flex;margin-top:22px}
-#path span{flex:1;border-top:5px solid var(--line);padding-top:8px;font-size:.85rem;color:var(--mute);transition:.4s}
+
+/* Top Header */
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;position:relative}
+.brand{display:flex;align-items:center;gap:12px;font:800 1.4rem Sora,system-ui,sans-serif;cursor:pointer;text-decoration:none;color:inherit}
+.logo-img{width:46px;height:46px;border-radius:12px;object-fit:cover;box-shadow:0 6px 18px rgba(61,55,201,.28);background:#12132e}
+.theme-btn{position:fixed;top:14px;right:14px;z-index:20;display:grid;place-items:center;width:36px;height:36px;padding:0;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1rem;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.12);transition:transform .2s,border-color .2s}
+.theme-btn:hover{transform:scale(1.08);border-color:var(--brand)}
+
+/* Landing / Welcome Screen */
+.landing{display:none}
+body.welcome .landing{display:block}
+body.welcome #app-shell{display:none}
+
+.hero{position:relative;overflow:hidden;isolation:isolate;display:grid;grid-template-columns:1.35fr 1fr;gap:32px;align-items:center;padding:52px 44px;border-radius:30px;background:linear-gradient(130deg,#130f40,#3424a8 58%,#8b3fc7);color:#fff;box-shadow:0 24px 60px rgba(20,15,70,.28)}
+.hero::before,.hero::after{content:'';position:absolute;z-index:-1;width:360px;height:360px;border-radius:50%;filter:blur(65px);opacity:.6;animation:drift 9s ease-in-out infinite alternate}
+.hero::before{background:#ff4f9a;top:-150px;left:35%}
+.hero::after{background:#19c8e8;bottom:-190px;left:-80px;animation-delay:-4s}
+@keyframes drift{to{transform:translate(80px,45px) scale(1.2)}}
+.hero-tag{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);padding:6px 14px;border-radius:999px;font-size:.82rem;font-weight:600;margin-bottom:18px;backdrop-filter:blur(6px)}
+.hero h1{font-size:clamp(2.1rem,5vw,3.35rem);letter-spacing:-.03em;line-height:1.12}
+.hero p{color:#e2deff;margin-top:16px;font-size:1.08rem;max-width:480px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px;align-items:center}
+.btn-start{background:#fff;color:#1b1557;border:0;border-radius:14px;padding:15px 30px;font:700 1.05rem Sora,system-ui,sans-serif;cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}
+.btn-start:hover{transform:translateY(-3px);box-shadow:0 18px 34px rgba(0,0,0,.32)}
+.art{width:100%;max-width:220px;display:block;margin:0 auto -16px;animation:float 4s ease-in-out infinite alternate}
+@keyframes float{to{transform:translateY(-10px)}}
+.demo{background:#fff;color:#17184a;border-radius:20px;padding:20px;transform:rotate(2.5deg);box-shadow:0 24px 50px rgba(5,0,40,.45)}
+.demo div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e6e6f5;font-weight:500}
+.demo div:last-child{border-bottom:0}
+.demo b{color:#0d7a52}.demo div+div b{color:#a65f00}.demo div+div+div b{color:#b3265e}
+
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:22px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 8px 24px rgba(40,30,120,.06)}
+.feat i{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:rgba(61,55,201,.12);color:var(--brand);font-style:normal;font-size:1.15rem;margin-bottom:10px}
+.feat h3{font-size:1.02rem;margin-bottom:4px}
+.feat p{font-size:.9rem}
+
+/* App Shell */
+#path{display:flex;gap:6px;margin-top:10px}
+#path span{flex:1;border-top:5px solid var(--line);border-radius:3px;padding-top:8px;font-size:.85rem;color:var(--mute);transition:.4s}
 #path span.on{border-color:var(--brand);color:var(--ink);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:start}
 button,input,select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px}
-button{cursor:pointer;transition:border-color .2s,transform .2s}button:hover{border-color:var(--brand);transform:translateY(-2px)}
+button{cursor:pointer;transition:border-color .2s,transform .2s}
+button:hover{border-color:var(--brand);transform:translateY(-2px)}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
-.pick{text-align:left;padding:16px}.pick small{display:block;margin-top:4px}
-.go{background:var(--brand);border-color:var(--brand);color:var(--card);font-weight:600}
+.pick{text-align:left;border-radius:18px;padding:20px;box-shadow:0 6px 18px rgba(40,30,120,.08)}
+.pick:is(button):hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(61,55,201,.22)}
+.pick i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;margin-bottom:12px;background:linear-gradient(135deg,#6a4dff,#ff5c9d);color:#fff;font:700 .85rem Sora,sans-serif}
+.pick small{display:block;margin-top:4px}
+div.pick{border-style:dashed;box-shadow:none}
+form{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 14px 40px rgba(40,30,120,.12)}
 label{display:flex;flex-direction:column;gap:6px;font-weight:600;align-items:stretch}
 form input,form select{width:100%;height:46px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
-article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center}
+.go{background:linear-gradient(100deg,#5a3df0,#a23fc0);color:#fff;border:0;padding:13px 26px;font-weight:600}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;border-left:6px solid var(--c);padding:16px;margin-bottom:10px;display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center;box-shadow:0 8px 22px rgba(40,30,120,.08);transition:transform .25s,box-shadow .25s}
+article:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(61,55,201,.18)}
 .ring{width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
 .ring b{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center}
 article em{color:var(--c);font-style:normal;font-weight:600}
 article div button{padding:5px 10px}
-section{animation:in .3s}@keyframes in{from{opacity:0}}
-@media(max-width:560px){article{grid-template-columns:76px 1fr}article>div:last-child{grid-column:2}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{#path,button,.row,.slider-box{display:none!important}}
-
-/* v2 */
-body{background:radial-gradient(900px 500px at 100% 0,rgba(124,92,255,.16),transparent),var(--bg);min-height:100vh}
-main{max-width:1040px}
-.top{font:700 1.3rem Sora,system-ui,sans-serif;display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
-.top i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6a4dff,#ff5c9d)}
-.hero{display:none;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;padding:44px;border-radius:28px;background:linear-gradient(130deg,#17124f,#3b2bb5 60%,#8b3fc7);color:#fff}
-.home .hero{display:grid}
-.hero h1{font-size:clamp(2rem,5vw,3.2rem);letter-spacing:-.03em}.hero p{color:#dcd8ff;margin-top:14px;font-size:1.1rem}
-.demo{background:#fff;color:#17184a;border-radius:18px;padding:18px;transform:rotate(3deg);box-shadow:0 24px 50px rgba(5,0,40,.45)}
-.demo div{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #e6e6f5}.demo b{color:#0d7a52}.demo div+div b{color:#a65f00}.demo div+div+div b{color:#b3265e}
-#path{gap:6px}#path span{border-radius:3px}
-.pick{border-radius:18px;padding:20px;box-shadow:0 6px 18px rgba(40,30,120,.08)}
-.pick:is(button):hover{transform:translateY(-5px);box-shadow:0 16px 30px rgba(61,55,201,.22)}
-.pick i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;margin-bottom:12px;background:linear-gradient(135deg,#6a4dff,#ff5c9d);color:#fff;font:700 .85rem Sora,sans-serif}
-div.pick{border-style:dashed;box-shadow:none}
-form{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 14px 40px rgba(40,30,120,.12)}
-.go{background:linear-gradient(100deg,#5a3df0,#a23fc0);color:#fff;border:0;padding:13px 26px}
-article{border-radius:18px;border-left:6px solid var(--c);box-shadow:0 8px 22px rgba(40,30,120,.08)}
-@media(max-width:700px){.hero{grid-template-columns:1fr;padding:26px}.demo{transform:none}}
-
-/* v3 */
 @property --p{syntax:'<number>';inherits:true;initial-value:0}
-.hero{position:relative;overflow:hidden;isolation:isolate}
-.hero::before,.hero::after{content:'';position:absolute;z-index:-1;width:340px;height:340px;border-radius:50%;filter:blur(60px);opacity:.65;animation:drift 9s ease-in-out infinite alternate}
-.hero::before{background:#ff4f9a;top:-150px;left:35%}.hero::after{background:#19c8e8;bottom:-190px;left:-80px;animation-delay:-4s}
-@keyframes drift{to{transform:translate(90px,50px) scale(1.25)}}
-.art{width:100%;max-width:230px;display:block;margin:0 auto -18px;animation:float 4s ease-in-out infinite alternate}
-@keyframes float{to{transform:translateY(-12px)}}
-#v>*,#v .grid>*{animation:rise .55s cubic-bezier(.2,.8,.2,1) backwards}
-#v article{animation:rise .6s cubic-bezier(.2,.8,.2,1) backwards}
-#v article:nth-of-type(2),#v .grid>:nth-child(2){animation-delay:.08s}#v article:nth-of-type(3),#v .grid>:nth-child(3){animation-delay:.16s}#v article:nth-of-type(4),#v .grid>:nth-child(4){animation-delay:.24s}#v article:nth-of-type(n+5),#v .grid>:nth-child(n+5){animation-delay:.32s}
-@keyframes rise{from{opacity:0;transform:translateY(26px) scale(.97)}}
-.ring{animation:fill 1.3s ease-out .2s backwards}@keyframes fill{from{--p:0}}
+#v>*,#v .grid>*{animation:rise .5s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.97)}}
+.ring{animation:fill 1.2s ease-out .2s backwards}
+@keyframes fill{from{--p:0}}
 #v.still *{animation:none!important}
-article{transition:transform .25s,box-shadow .25s}article:hover{transform:translateY(-3px);box-shadow:0 16px 32px rgba(61,55,201,.18)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.stats div{padding:14px;border-radius:16px;background:var(--card);border-bottom:4px solid var(--c);text-align:center}.stats b{display:block;font:700 1.8rem Sora,sans-serif;color:var(--c)}
+.stats div{padding:14px;border-radius:16px;background:var(--card);border-bottom:4px solid var(--c);text-align:center}
+.stats b{display:block;font:700 1.8rem Sora,sans-serif;color:var(--c)}
 #load{position:fixed;inset:0;z-index:9;display:grid;place-content:center;justify-items:center;gap:18px;background:linear-gradient(135deg,#17124f,#5a2fb0);color:#fff;font:700 1.2rem Sora,sans-serif;opacity:0;visibility:hidden;transition:.45s}
 #load.on{opacity:1;visibility:visible}
 #load i{width:74px;height:74px;border-radius:50%;border:6px solid rgba(255,255,255,.2);border-top-color:#ff6fae;border-right-color:#3fd9f0;animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after,#v *{animation:none!important}}
-@media print{#load,.hero{display:none!important}}
-.badge{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:10px;vertical-align:middle;color:#fff;font-size:.72rem;object-fit:contain}
-.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
-.top-actions button{font-size:.85rem;padding:6px 12px}
-dialog{margin:auto;max-width:min(700px,94vw);border:0;border-radius:18px;padding:24px;background:var(--card);color:var(--ink);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(10,8,40,.6)}
+.badge{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:10px;vertical-align:middle;color:#fff;font-size:.72rem}
+dialog{margin:auto;max-width:min(700px,94vw);border:0;border-radius:18px;padding:24px;background:var(--card);color:var(--ink);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(10,8,40,.6)}
 td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .slider-box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:16px;display:grid;gap:8px}
 .slider-box .shead{display:flex;justify-content:space-between;align-items:center;font-weight:600;flex-wrap:wrap;gap:8px}
 .slider-box input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--brand);cursor:pointer}
-.formula{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:monospace;font-size:.95rem;margin:12px 0;text-align:center}
 .pill-toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:fit-content}
 .pill-toggle button{border:0;border-radius:0;padding:6px 12px;font-size:.85rem;background:transparent}
 .pill-toggle button.active{background:var(--brand);color:#fff;font-weight:600}
 .quota-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600;background:rgba(61,55,201,.12);color:var(--brand);margin-left:6px}
-:root[data-t=dark]{--bg:#10112b;--card:#1a1c3d;--ink:#eef0ff;--mute:#a7abd0;--line:#31345f;--brand:#8c87ff;color-scheme:dark}
-:root[data-t=light]{--bg:#eef1fb;--card:#fff;--ink:#17184a;--mute:#5d6085;--line:#d9dcf0;--brand:#3d37c9;color-scheme:light}
-</style></head><body><main>
-<div class="top">
-  <i></i>RankPath
-  <div class="top-actions">
-    <button onclick="showAlgo()">Algorithm</button>
-    <button id="theme" onclick="theme()">Light / Dark</button>
+:root[data-t=dark]{--bg:#0d0e24;--card:#171936;--ink:#eef0ff;--mute:#a7abd0;--line:#2d3058;--brand:#8c87ff;--safe:#4fd3a0;--mod:#ffbb55;--dream:#ff7eae;color-scheme:dark}
+:root[data-t=light]{--bg:#eef1fb;--card:#fff;--ink:#17184a;--mute:#5d6085;--line:#d9dcf0;--brand:#3d37c9;--safe:#0d7a52;--mod:#a65f00;--dream:#b3265e;color-scheme:light}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:30px 22px}.demo{transform:none}}
+@media(max-width:560px){article{grid-template-columns:76px 1fr}article>div:last-child{grid-column:2}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after,#v *{animation:none!important;transition:none!important}}
+@media print{#path,button,.row,.slider-box,.theme-btn,#load,.landing{display:none!important}}
+</style>
+</head>
+<body class="welcome">
+<button class="theme-btn" id="themeBtn" onclick="theme()" title="Toggle Light / Dark Mode" aria-label="Toggle Light or Dark Mode">🌙</button>
+
+<main>
+  <div class="top">
+    <div class="brand" onclick="welcome()" title="Go to Home">
+      <img class="logo-img" src="logo.png" alt="RankPath logo" onerror="this.style.display='none'">
+      <span>RankPath</span>
+    </div>
   </div>
-</div>
-<header class="hero"><div><h1>Know your college chances before you fill choices</h1><p>Choose your counselling, enter your marks and build your preference list.</p></div><div><svg class="art" viewBox="0 0 220 130" aria-hidden="true"><path fill="#fff" d="M30 60L110 22l80 38z"/><path fill="#cfc8ff" d="M40 62h140v10H40zM35 112h150v12H35z"/><path fill="#fff" d="M50 76h16v34H50zm35 0h16v34H85zm34 0h16v34h-16zm35 0h16v34h-16z"/><circle cx="110" cy="46" r="8" fill="#ff5c9d"/><path fill="#ffd166" d="M150 18l30-12 30 12-30 12zM166 27v11q14 9 28 0V27l-14 6z"/></svg><div class="demo" aria-label="Sample result"><small>Sample result</small><div>College A, CSE<b>82%</b></div><div>College B, IT<b>54%</b></div><div>College C, CSE<b>21%</b></div></div></div></header>
-<nav id="path"><span>Counselling</span><span>Exam</span><span>Details</span><span>Colleges</span></nav>
-<details class="pick"><summary>Counselling guide</summary><p><b>Freeze:</b> accept your seat and leave later upgrades. <b>Float:</b> accept it but stay open to a higher choice anywhere. <b>Slide:</b> stay open to a higher branch in the same college. Rules differ by counselling, so read the official brochure.</p><p><b>Keep ready:</b> rank card, 10th and 12th marksheets, ID proof, photos, and category and domicile certificates if they apply.</p></details>
-<dialog id="box"></dialog>
-<div id="load" role="status"><i></i><span id="msg"></span></div>
-<section id="v" aria-live="polite"></section>
-<p style="margin-top:30px"><small>Cutoffs and chances are demo estimates, not official data. Always check the official counselling website before filling your choices.</small></p>
+
+  <!-- Dedicated Welcome / Landing Page -->
+  <section class="landing" aria-label="Welcome to RankPath">
+    <header class="hero">
+      <div>
+        <div class="hero-tag">✨ North India Counselling Predictor</div>
+        <h1>Know your college chances before you fill choices</h1>
+        <p>Compare UPTAC, JAC Delhi, DU CSAS, JoSAA/CSAB &amp; IPU cutoffs, test your rank or percentile, and build a smart preference list in minutes.</p>
+        <div class="hero-cta">
+          <button class="btn-start" onclick="startApp()">Let's Get Started →</button>
+        </div>
+      </div>
+      <div>
+        <svg class="art" viewBox="0 0 220 130" aria-hidden="true">
+          <path fill="#fff" d="M30 60L110 22l80 38z"/>
+          <path fill="#cfc8ff" d="M40 62h140v10H40zM35 112h150v12H35z"/>
+          <path fill="#fff" d="M50 76h16v34H50zm35 0h16v34H85zm34 0h16v34h-16zm35 0h16v34h-16z"/>
+          <circle cx="110" cy="46" r="8" fill="#ff5c9d"/>
+          <path fill="#ffd166" d="M150 18l30-12 30 12-30 12zM166 27v11q14 9 28 0V27l-14 6z"/>
+        </svg>
+        <div class="demo" aria-label="Sample result">
+          <small>Sample result</small>
+          <div>College A, CSE<b>82%</b></div>
+          <div>College B, IT<b>54%</b></div>
+          <div>College C, CSE<b>21%</b></div>
+        </div>
+      </div>
+    </header>
+
+    <div class="features">
+      <div class="feat">
+        <i>🎯</i>
+        <h3>Smart Chance Meter</h3>
+        <p>Instantly see Safe, Moderate &amp; Dream options using your rank, percentile, or board marks.</p>
+      </div>
+      <div class="feat">
+        <i>🏛️</i>
+        <h3>Home State &amp; Quota</h3>
+        <p>Automatic adjustment for UP/Delhi domicile and Female supernumerary seat pools.</p>
+      </div>
+      <div class="feat">
+        <i>📋</i>
+        <h3>Drag &amp; Export List</h3>
+        <p>Reorder your preference list, compare up to 3 colleges side-by-side, and export to CSV or PDF.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Multi-Step App -->
+  <div id="app-shell">
+    <nav id="path"><span>Counselling</span><span>Exam</span><span>Details</span><span>Colleges</span></nav>
+    <details class="pick" style="margin-top:16px">
+      <summary style="cursor:pointer;font-weight:600">Counselling guide</summary>
+      <p style="margin-top:8px"><b>Freeze:</b> accept your seat and leave later upgrades. <b>Float:</b> accept it but stay open to a higher choice anywhere. <b>Slide:</b> stay open to a higher branch in the same college. Rules differ by counselling, so read the official brochure.</p>
+      <p style="margin-top:6px"><b>Keep ready:</b> rank card, 10th and 12th marksheets, ID proof, photos, and category and domicile certificates if they apply.</p>
+    </details>
+    <section id="v" aria-live="polite"></section>
+  </div>
+
+  <dialog id="box"></dialog>
+  <div id="load" role="status"><i></i><span id="msg"></span></div>
+
+  <p style="margin-top:34px"><small>Cutoffs and chances are demo estimates, not official data. Always check the official counselling website before filling your choices.</small></p>
 </main>
+
 <script>
 const counsellings = [
   {
@@ -231,9 +309,24 @@ const more=[["HSTES Haryana","JEE Main / 12th"],["REAP Rajasthan","JEE Main / 12
 
 let uni, ex, me = {}, list = [], saved = [], cmp = [], rankMode = 'rank';
 const $ = id => document.getElementById(id);
-const LOGOS = {};
-function badge(n){if(LOGOS[n])return `<img class="badge" src="${LOGOS[n]}" alt="">`;const h=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;return `<span class="badge" style="background:hsl(${h} 60% 42%)">${n.split(/[ (]/)[0].slice(0,4)}</span>`}
-function theme(){const r=document.documentElement,d=r.dataset.t?r.dataset.t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.t=d?'light':'dark'}
+
+function syncThemeIcon(){
+  const r = document.documentElement;
+  const isDark = r.dataset.t ? r.dataset.t === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  $('themeBtn').textContent = isDark ? '☀️' : '🌙';
+}
+function theme(){
+  const r = document.documentElement;
+  const d = r.dataset.t ? r.dataset.t === 'dark' : matchMedia('(prefers-color-scheme:dark)').matches;
+  r.dataset.t = d ? 'light' : 'dark';
+  syncThemeIcon();
+}
+syncThemeIcon();
+
+function badge(n){
+  const h = [...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;
+  return `<span class="badge" style="background:hsl(${h} 60% 42%)">${n.split(/[ (]/)[0].slice(0,4)}</span>`;
+}
 const id = d => d.college+'|'+d.branch;
 const store = () => 'rp:'+uni.id+':'+ex.unit+':'+me.cat;
 const keep = () => {try{localStorage.setItem(store(),JSON.stringify(saved))}catch{}};
@@ -243,19 +336,6 @@ const rows = () => collegeData.filter(d=>d.uni===uni.id&&d[key()]);
 const sel = (sid,a) => `<select id="${sid}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
 
 function pop(h){$('box').innerHTML=h+'<div class="row"><button onclick="$(\'box\').close()">Close</button></div>';$('box').showModal()}
-
-function showAlgo(){
-  pop(`<h2>How RankPath Calculates Chances</h2>
-    <p style="margin-top:8px">RankPath uses a <b>logistic sigmoid probability model</b> rather than hard cutoffs so students see smooth, realistic admission probabilities (capped between 5% and 95%).</p>
-    <div class="formula">P(admission) = 100 / (1 + e<sup>−x</sup>)</div>
-    <ul style="padding-left:20px;display:grid;gap:6px;margin-top:10px;font-size:.95rem">
-      <li><b>Rank-based exams (JEE Main):</b> <code>x = (1 − userRank / adjustedCutoff) × 8</code></li>
-      <li><b>Boards Percentage:</b> <code>x = (userPct − adjustedCutoff) / 2</code></li>
-      <li><b>CUET UG Score (out of 800):</b> <code>x = (userScore − adjustedCutoff) / 15</code></li>
-      <li><b>Quota Adjustments (Home State &amp; Female Pool):</b> Applies a relaxed closing-rank factor when the student's domicile matches the counselling state (e.g. UP for UPTAC, Delhi for JAC/IPU) and a supernumerary pool factor for Female candidates in engineering counsellings.</li>
-    </ul>
-    <p style="margin-top:12px"><small>Note: All cutoffs in this demo build are indicative estimates based on historical North India counselling trends.</small></p>`);
-}
 
 function trendChart(base, unit){
   const yrs = unit === 'rank'
@@ -306,8 +386,24 @@ function exportCSV(){
   a.click();
 }
 
-function show(n,h){if(n!==3)$('v').classList?.remove('still');document.body?.classList.toggle('home',n===0);$('v').innerHTML=h;[...$('path').children].forEach((e,i)=>e.className=i<=n?'on':'');scrollTo({top:0,behavior:'smooth'})}
-function home(){show(0,'<h2>Which counselling?</h2><div class="grid">'+counsellings.map((c,i)=>`<button class="pick" onclick="pickUni(${i})"><i>${c.id.slice(0,3)}</i><h3>${c.name}</h3><small>${c.desc}</small></button>`).join('')+'</div><h2>Cutoff data not added yet</h2><div class="grid">'+more.map(m=>`<div class="pick"><b>${m[0]}</b><small>${m[1]}</small></div>`).join('')+'</div>')}
+function welcome(){
+  document.body.classList.add('welcome');
+  scrollTo({top:0,behavior:'smooth'});
+}
+function startApp(){
+  document.body.classList.remove('welcome');
+  home();
+}
+
+function show(n,h){
+  if(n!==3)$('v').classList?.remove('still');
+  $('v').innerHTML=h;
+  [...$('path').children].forEach((e,i)=>e.className=i<=n?'on':'');
+  scrollTo({top:0,behavior:'smooth'});
+}
+function home(){
+  show(0,'<h2>Which counselling?</h2><div class="grid">'+counsellings.map((c,i)=>`<button class="pick" onclick="pickUni(${i})"><i>${c.id.slice(0,3)}</i><h3>${c.name}</h3><small>${c.desc}</small></button>`).join('')+'</div><h2>Cutoff data not added yet</h2><div class="grid">'+more.map(m=>`<div class="pick"><b>${m[0]}</b><small>${m[1]}</small></div>`).join('')+'</div>');
+}
 function pickUni(i){uni=counsellings[i];exams()}
 const opts=()=>uni.exams.filter(e=>!(uni.id==='DU'&&e.value==='BOARDS'));
 function exams(){show(1,`<h2>${uni.name}: which exam did you take?</h2><div class="grid">${opts().map((e,i)=>`<button class="pick" onclick="pickEx(${i})">${e.label}</button>`).join('')}</div><div class="row"><button onclick="home()">Back</button></div>`)}
@@ -450,5 +546,6 @@ const redraw=()=>{const y=scrollY;$('v').classList?.add('still');results();scrol
 function add(i){if(!saved.some(x=>id(x)===id(list[i])))saved.push(list[i]);keep();redraw()}
 function move(i,s){const j=i+s;if(saved[j]){[saved[i],saved[j]]=[saved[j],saved[i]];keep();redraw()}}
 function del(i){saved.splice(i,1);keep();redraw()}
-home();
-</script></body></html>
+</script>
+</body>
+</html>
