@@ -20,7 +20,7 @@ button{cursor:pointer;transition:border-color .2s,transform .2s}button:hover{bor
 .pick{text-align:left;padding:16px}.pick small{display:block;margin-top:4px}
 .go{background:var(--brand);border-color:var(--brand);color:var(--card);font-weight:600}
 label{display:grid;gap:5px;font-weight:600}
-.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
 article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center}
 .ring{width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
 .ring b{width:56px;height:56px;border-radius:50%;background:var(--card);display:grid;place-items:center}
@@ -29,12 +29,12 @@ article div button{padding:5px 10px}
 section{animation:in .3s}@keyframes in{from{opacity:0}}
 @media(max-width:560px){article{grid-template-columns:76px 1fr}article>div:last-child{grid-column:2}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media print{#path,button,.row{display:none}}
+@media print{#path,button,.row,.slider-box{display:none!important}}
 
 /* v2 */
 body{background:radial-gradient(900px 500px at 100% 0,rgba(124,92,255,.16),transparent),var(--bg);min-height:100vh}
 main{max-width:1040px}
-.top{font:700 1.3rem Sora,system-ui,sans-serif;display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.top{font:700 1.3rem Sora,system-ui,sans-serif;display:flex;gap:10px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
 .top i{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#6a4dff,#ff5c9d)}
 .hero{display:none;grid-template-columns:1.4fr 1fr;gap:28px;align-items:center;padding:44px;border-radius:28px;background:linear-gradient(130deg,#17124f,#3b2bb5 60%,#8b3fc7);color:#fff}
 .home .hero{display:grid}
@@ -76,15 +76,32 @@ article{transition:transform .25s,box-shadow .25s}article:hover{transform:transl
 @media(prefers-reduced-motion:reduce){*,*::before,*::after,#v *{animation:none!important}}
 @media print{#load,.hero{display:none!important}}
 .badge{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:10px;vertical-align:middle;color:#fff;font-size:.72rem;object-fit:contain}
-#theme{margin-left:auto;font-size:.9rem;padding:6px 12px}
-dialog{margin:auto;max-width:min(680px,94vw);border:0;border-radius:18px;padding:22px;background:var(--card);color:var(--ink);overflow:auto}dialog::backdrop{background:rgba(10,8,40,.6)}
+.top-actions{margin-left:auto;display:flex;gap:8px;flex-wrap:wrap}
+.top-actions button{font-size:.85rem;padding:6px 12px}
+dialog{margin:auto;max-width:min(700px,94vw);border:0;border-radius:18px;padding:24px;background:var(--card);color:var(--ink);overflow:auto;box-shadow:0 24px 60px rgba(0,0,0,.35)}dialog::backdrop{background:rgba(10,8,40,.6)}
 td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
+.slider-box{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px 20px;margin-bottom:16px;display:grid;gap:8px}
+.slider-box .shead{display:flex;justify-content:space-between;align-items:center;font-weight:600;flex-wrap:wrap;gap:8px}
+.slider-box input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--brand);cursor:pointer}
+.formula{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:monospace;font-size:.95rem;margin:12px 0;text-align:center}
+.pill-toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.pill-toggle button{border:0;border-radius:0;padding:6px 12px;font-size:.85rem;background:transparent}
+.pill-toggle button.active{background:var(--brand);color:#fff;font-weight:600}
+.quota-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600;background:rgba(61,55,201,.12);color:var(--brand);margin-left:6px}
 :root[data-t=dark]{--bg:#10112b;--card:#1a1c3d;--ink:#eef0ff;--mute:#a7abd0;--line:#31345f;--brand:#8c87ff;color-scheme:dark}
 :root[data-t=light]{--bg:#eef1fb;--card:#fff;--ink:#17184a;--mute:#5d6085;--line:#d9dcf0;--brand:#3d37c9;color-scheme:light}
 </style></head><body><main>
-<div class="top"><i></i>RankPath<button id="theme" onclick="theme()">Light / Dark</button></div><header class="hero"><div><h1>Know your college chances before you fill choices</h1><p>Choose your counselling, enter your marks and build your preference list.</p></div><div><svg class="art" viewBox="0 0 220 130" aria-hidden="true"><path fill="#fff" d="M30 60L110 22l80 38z"/><path fill="#cfc8ff" d="M40 62h140v10H40zM35 112h150v12H35z"/><path fill="#fff" d="M50 76h16v34H50zm35 0h16v34H85zm34 0h16v34h-16zm35 0h16v34h-16z"/><circle cx="110" cy="46" r="8" fill="#ff5c9d"/><path fill="#ffd166" d="M150 18l30-12 30 12-30 12zM166 27v11q14 9 28 0V27l-14 6z"/></svg><div class="demo" aria-label="Sample result"><small>Sample result</small><div>College A, CSE<b>82%</b></div><div>College B, IT<b>54%</b></div><div>College C, CSE<b>21%</b></div></div></div></header>
+<div class="top">
+  <i></i>RankPath
+  <div class="top-actions">
+    <button onclick="showAlgo()">Algorithm</button>
+    <button id="theme" onclick="theme()">Light / Dark</button>
+  </div>
+</div>
+<header class="hero"><div><h1>Know your college chances before you fill choices</h1><p>Choose your counselling, enter your marks and build your preference list.</p></div><div><svg class="art" viewBox="0 0 220 130" aria-hidden="true"><path fill="#fff" d="M30 60L110 22l80 38z"/><path fill="#cfc8ff" d="M40 62h140v10H40zM35 112h150v12H35z"/><path fill="#fff" d="M50 76h16v34H50zm35 0h16v34H85zm34 0h16v34h-16zm35 0h16v34h-16z"/><circle cx="110" cy="46" r="8" fill="#ff5c9d"/><path fill="#ffd166" d="M150 18l30-12 30 12-30 12zM166 27v11q14 9 28 0V27l-14 6z"/></svg><div class="demo" aria-label="Sample result"><small>Sample result</small><div>College A, CSE<b>82%</b></div><div>College B, IT<b>54%</b></div><div>College C, CSE<b>21%</b></div></div></div></header>
 <nav id="path"><span>Counselling</span><span>Exam</span><span>Details</span><span>Colleges</span></nav>
-<details class="pick"><summary>Counselling guide</summary><p><b>Freeze:</b> accept your seat and leave later upgrades. <b>Float:</b> accept it but stay open to a higher choice anywhere. <b>Slide:</b> stay open to a higher branch in the same college. Rules differ by counselling, so read the official brochure.</p><p><b>Keep ready:</b> rank card, 10th and 12th marksheets, ID proof, photos, and category and domicile certificates if they apply.</p></details><dialog id="box"></dialog>
+<details class="pick"><summary>Counselling guide</summary><p><b>Freeze:</b> accept your seat and leave later upgrades. <b>Float:</b> accept it but stay open to a higher choice anywhere. <b>Slide:</b> stay open to a higher branch in the same college. Rules differ by counselling, so read the official brochure.</p><p><b>Keep ready:</b> rank card, 10th and 12th marksheets, ID proof, photos, and category and domicile certificates if they apply.</p></details>
+<dialog id="box"></dialog>
 <div id="load" role="status"><i></i><span id="msg"></span></div>
 <section id="v" aria-live="polite"></section>
 <p style="margin-top:30px"><small>Cutoffs and chances are demo estimates, not official data. Always check the official counselling website before filling your choices.</small></p>
@@ -92,174 +109,341 @@ td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 </main>
 <script>
 const counsellings = [
-      {
-        id: "UPTAC",
-        name: "UPTAC (AKTU / UP Govt.)",
-        desc: "B.Tech admissions across Uttar Pradesh (IET, KNIT, HBTU, JSS, KIET, AKGEC, IPEC, etc.)",
-        tag: "JEE Main / Boards",
-        exams: [
-          { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 85000, placeholder: "e.g. 85000" },
-          { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 84, placeholder: "e.g. 84" }
-        ]
-      },
-      {
-        id: "DU",
-        name: "Delhi University (DU CSAS)",
-        desc: "UG admissions in North & South Campus colleges (SRCC, Hindu, Hansraj, Venky, Ramjas, etc.)",
-        tag: "CUET UG / Boards",
-        exams: [
-          { value: "CUET", label: "CUET UG Normalized Score (out of 800)", unit: "score", sample: 715, placeholder: "e.g. 715" },
-          { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 93, placeholder: "e.g. 93" }
-        ]
-      },
-      {
-        id: "JAC",
-        name: "JAC Delhi",
-        desc: "Premier Delhi govt. engineering institutes (DTU, NSUT, IIIT-Delhi, IGDTUW)",
-        tag: "JEE Main Rank",
-        exams: [
-          { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 32000, placeholder: "e.g. 32000" }
-        ]
-      },
-      {
-        id: "CSAB",
-        name: "JoSAA / CSAB (North India NITs/IIITs)",
-        desc: "NITs & IIITs in North India (NIT Kurukshetra, MNNIT Allahabad, IIIT Lucknow, NIT Delhi)",
-        tag: "JEE Main Rank",
-        exams: [
-          { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 24000, placeholder: "e.g. 24000" }
-        ]
-      },
-      {
-        id: "IPU",
-        name: "GGSIPU (IP University, Delhi)",
-        desc: "Top Delhi-NCR engineering colleges under IPU (USICT, MAIT, MSIT, BVCOE, BPIT)",
-        tag: "JEE Main / Boards",
-        exams: [
-          { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 95000, placeholder: "e.g. 95000" },
-          { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 88, placeholder: "e.g. 88" }
-        ]
-      },
-      {
-        id: "OTHER_NORTH",
-        name: "Other North India Universities (Boards / Merit)",
-        desc: "Direct merit / counselling options across Delhi-NCR, Haryana, UP & Uttarakhand (DTU, Amity, Sharda, Graphic Era, YMCA)",
-        tag: "Only Boards / CUET",
-        exams: [
-          { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 82, placeholder: "e.g. 82" },
-          { value: "CUET", label: "CUET UG Score (out of 800)", unit: "score", sample: 580, placeholder: "e.g. 580" }
-        ]
-      }
-    ];
+  {
+    id: "UPTAC",
+    name: "UPTAC (AKTU / UP Govt.)",
+    homeState: "UP",
+    desc: "B.Tech admissions across Uttar Pradesh (IET, KNIT, HBTU, JSS, KIET, AKGEC, IPEC, etc.)",
+    tag: "JEE Main / Boards",
+    exams: [
+      { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 85000, placeholder: "e.g. 85000" },
+      { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 84, placeholder: "e.g. 84" }
+    ]
+  },
+  {
+    id: "DU",
+    name: "Delhi University (DU CSAS)",
+    homeState: "Delhi",
+    desc: "UG admissions in North & South Campus colleges (SRCC, Hindu, Hansraj, Venky, Ramjas, etc.)",
+    tag: "CUET UG / Boards",
+    exams: [
+      { value: "CUET", label: "CUET UG Normalized Score (out of 800)", unit: "score", sample: 715, placeholder: "e.g. 715" },
+      { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 93, placeholder: "e.g. 93" }
+    ]
+  },
+  {
+    id: "JAC",
+    name: "JAC Delhi",
+    homeState: "Delhi",
+    desc: "Premier Delhi govt. engineering institutes (DTU, NSUT, IIIT-Delhi, IGDTUW)",
+    tag: "JEE Main Rank",
+    exams: [
+      { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 32000, placeholder: "e.g. 32000" }
+    ]
+  },
+  {
+    id: "CSAB",
+    name: "JoSAA / CSAB (North India NITs/IIITs)",
+    homeState: "UP",
+    desc: "NITs & IIITs in North India (NIT Kurukshetra, MNNIT Allahabad, IIIT Lucknow, NIT Delhi)",
+    tag: "JEE Main Rank",
+    exams: [
+      { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 24000, placeholder: "e.g. 24000" }
+    ]
+  },
+  {
+    id: "IPU",
+    name: "GGSIPU (IP University, Delhi)",
+    homeState: "Delhi",
+    desc: "Top Delhi-NCR engineering colleges under IPU (USICT, MAIT, MSIT, BVCOE, BPIT)",
+    tag: "JEE Main / Boards",
+    exams: [
+      { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 95000, placeholder: "e.g. 95000" },
+      { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 88, placeholder: "e.g. 88" }
+    ]
+  },
+  {
+    id: "OTHER_NORTH",
+    name: "Other North India Universities (Boards / Merit)",
+    homeState: "Other",
+    desc: "Direct merit / counselling options across Delhi-NCR, Haryana, UP & Uttarakhand (YMCA, Amity, Sharda, Graphic Era, Bennett)",
+    tag: "Only Boards / CUET",
+    exams: [
+      { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 82, placeholder: "e.g. 82" },
+      { value: "CUET", label: "CUET UG Score (out of 800)", unit: "score", sample: 580, placeholder: "e.g. 580" }
+    ]
+  }
+];
 
-    // Indicative College Dataset across North India
-    // mode: "rank" (lower is better), "score" (out of 800, higher is better), "pct" (out of 100%, higher is better)
-    const collegeData = [
-      // UPTAC
-      { uni: "UPTAC", college: "HBTU Kanpur", branch: "CSE", city: "Kanpur", type: "Govt", fees: 135000, rank: { GEN: 31000, OBC: 44000, SC: 120000, ST: 210000 }, pct: { GEN: 94, OBC: 91, SC: 82, ST: 76 } },
-      { uni: "UPTAC", college: "IET Lucknow", branch: "CSE", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 42000, OBC: 58000, SC: 145000, ST: 240000 }, pct: { GEN: 92, OBC: 89, SC: 80, ST: 74 } },
-      { uni: "UPTAC", college: "IET Lucknow", branch: "IT", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 51000, OBC: 68000, SC: 165000, ST: 270000 }, pct: { GEN: 90, OBC: 87, SC: 78, ST: 72 } },
-      { uni: "UPTAC", college: "IET Lucknow", branch: "ECE", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 68000, OBC: 89000, SC: 195000, ST: 310000 }, pct: { GEN: 88, OBC: 84, SC: 75, ST: 70 } },
-      { uni: "UPTAC", college: "KNIT Sultanpur", branch: "CSE", city: "Sultanpur", type: "Govt", fees: 69000, rank: { GEN: 62000, OBC: 82000, SC: 185000, ST: 295000 }, pct: { GEN: 89, OBC: 85, SC: 76, ST: 70 } },
-      { uni: "UPTAC", college: "JSS Academy (JSSATE)", branch: "CSE", city: "Noida", type: "Private", fees: 152000, rank: { GEN: 66000, OBC: 84000, SC: 190000, ST: 300000 }, pct: { GEN: 88, OBC: 85, SC: 75, ST: 70 } },
-      { uni: "UPTAC", college: "JSS Academy (JSSATE)", branch: "IT", city: "Noida", type: "Private", fees: 152000, rank: { GEN: 85000, OBC: 108000, SC: 230000, ST: 350000 }, pct: { GEN: 86, OBC: 82, SC: 72, ST: 68 } },
-      { uni: "UPTAC", college: "KIET Group of Institutions", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 141000, rank: { GEN: 92000, OBC: 118000, SC: 250000, ST: 380000 }, pct: { GEN: 85, OBC: 81, SC: 72, ST: 66 } },
-      { uni: "UPTAC", college: "AKGEC Ghaziabad", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 140000, rank: { GEN: 105000, OBC: 135000, SC: 275000, ST: 410000 }, pct: { GEN: 83, OBC: 79, SC: 70, ST: 65 } },
-      { uni: "UPTAC", college: "Galgotias College (GCET)", branch: "CSE", city: "Greater Noida", type: "Private", fees: 115600, rank: { GEN: 118000, OBC: 150000, SC: 290000, ST: 425000 }, pct: { GEN: 82, OBC: 78, SC: 69, ST: 64 } },
-      { uni: "UPTAC", college: "GL Bajaj Institute", branch: "CSE", city: "Greater Noida", type: "Private", fees: 132000, rank: { GEN: 128000, OBC: 162000, SC: 305000, ST: 445000 }, pct: { GEN: 80, OBC: 76, SC: 68, ST: 62 } },
-      { uni: "UPTAC", college: "IPEC Ghaziabad", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 126000, rank: { GEN: 265000, OBC: 330000, SC: 510000, ST: 660000 }, pct: { GEN: 72, OBC: 68, SC: 60, ST: 55 } },
-      { uni: "UPTAC", college: "IPEC Ghaziabad", branch: "IT", city: "Ghaziabad", type: "Private", fees: 126000, rank: { GEN: 340000, OBC: 420000, SC: 620000, ST: 760000 }, pct: { GEN: 68, OBC: 64, SC: 57, ST: 52 } },
+const collegeData = [
+  { uni: "UPTAC", college: "HBTU Kanpur", branch: "CSE", city: "Kanpur", type: "Govt", fees: 135000, rank: { GEN: 31000, OBC: 44000, SC: 120000, ST: 210000 }, pct: { GEN: 94, OBC: 91, SC: 82, ST: 76 } },
+  { uni: "UPTAC", college: "IET Lucknow", branch: "CSE", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 42000, OBC: 58000, SC: 145000, ST: 240000 }, pct: { GEN: 92, OBC: 89, SC: 80, ST: 74 } },
+  { uni: "UPTAC", college: "IET Lucknow", branch: "IT", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 51000, OBC: 68000, SC: 165000, ST: 270000 }, pct: { GEN: 90, OBC: 87, SC: 78, ST: 72 } },
+  { uni: "UPTAC", college: "IET Lucknow", branch: "ECE", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 68000, OBC: 89000, SC: 195000, ST: 310000 }, pct: { GEN: 88, OBC: 84, SC: 75, ST: 70 } },
+  { uni: "UPTAC", college: "KNIT Sultanpur", branch: "CSE", city: "Sultanpur", type: "Govt", fees: 69000, rank: { GEN: 62000, OBC: 82000, SC: 185000, ST: 295000 }, pct: { GEN: 89, OBC: 85, SC: 76, ST: 70 } },
+  { uni: "UPTAC", college: "JSS Academy (JSSATE)", branch: "CSE", city: "Noida", type: "Private", fees: 152000, rank: { GEN: 66000, OBC: 84000, SC: 190000, ST: 300000 }, pct: { GEN: 88, OBC: 85, SC: 75, ST: 70 } },
+  { uni: "UPTAC", college: "JSS Academy (JSSATE)", branch: "IT", city: "Noida", type: "Private", fees: 152000, rank: { GEN: 85000, OBC: 108000, SC: 230000, ST: 350000 }, pct: { GEN: 86, OBC: 82, SC: 72, ST: 68 } },
+  { uni: "UPTAC", college: "KIET Group of Institutions", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 141000, rank: { GEN: 92000, OBC: 118000, SC: 250000, ST: 380000 }, pct: { GEN: 85, OBC: 81, SC: 72, ST: 66 } },
+  { uni: "UPTAC", college: "AKGEC Ghaziabad", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 140000, rank: { GEN: 105000, OBC: 135000, SC: 275000, ST: 410000 }, pct: { GEN: 83, OBC: 79, SC: 70, ST: 65 } },
+  { uni: "UPTAC", college: "Galgotias College (GCET)", branch: "CSE", city: "Greater Noida", type: "Private", fees: 115600, rank: { GEN: 118000, OBC: 150000, SC: 290000, ST: 425000 }, pct: { GEN: 82, OBC: 78, SC: 69, ST: 64 } },
+  { uni: "UPTAC", college: "GL Bajaj Institute", branch: "CSE", city: "Greater Noida", type: "Private", fees: 132000, rank: { GEN: 128000, OBC: 162000, SC: 305000, ST: 445000 }, pct: { GEN: 80, OBC: 76, SC: 68, ST: 62 } },
+  { uni: "UPTAC", college: "IPEC Ghaziabad", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 126000, rank: { GEN: 265000, OBC: 330000, SC: 510000, ST: 660000 }, pct: { GEN: 72, OBC: 68, SC: 60, ST: 55 } },
+  { uni: "UPTAC", college: "IPEC Ghaziabad", branch: "IT", city: "Ghaziabad", type: "Private", fees: 126000, rank: { GEN: 340000, OBC: 420000, SC: 620000, ST: 760000 }, pct: { GEN: 68, OBC: 64, SC: 57, ST: 52 } },
 
-      // DU (CUET out of 800 / Boards %)
-      { uni: "DU", college: "SRCC (North Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 30000, score: { GEN: 782, OBC: 745, SC: 695, ST: 650 }, pct: { GEN: 98, OBC: 95, SC: 90, ST: 86 } },
-      { uni: "DU", college: "Hindu College (North Campus)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 25000, score: { GEN: 760, OBC: 715, SC: 650, ST: 605 }, pct: { GEN: 96, OBC: 93, SC: 87, ST: 82 } },
-      { uni: "DU", college: "Hansraj College (North Campus)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 28000, score: { GEN: 752, OBC: 708, SC: 640, ST: 595 }, pct: { GEN: 95, OBC: 92, SC: 86, ST: 81 } },
-      { uni: "DU", college: "Hansraj College (North Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 24000, score: { GEN: 765, OBC: 720, SC: 660, ST: 615 }, pct: { GEN: 96, OBC: 93, SC: 88, ST: 83 } },
-      { uni: "DU", college: "Kirori Mal College (KMC)", branch: "B.A. (Hons) Economics", city: "Delhi", type: "Central Govt", fees: 18000, score: { GEN: 740, OBC: 695, SC: 620, ST: 580 }, pct: { GEN: 94, OBC: 90, SC: 84, ST: 79 } },
-      { uni: "DU", college: "Ramjas College (North Campus)", branch: "B.Sc (Hons) Statistics", city: "Delhi", type: "Central Govt", fees: 19000, score: { GEN: 710, OBC: 660, SC: 590, ST: 545 }, pct: { GEN: 92, OBC: 88, SC: 81, ST: 76 } },
-      { uni: "DU", college: "Sri Venkateswara College", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 18000, score: { GEN: 735, OBC: 685, SC: 610, ST: 565 }, pct: { GEN: 93, OBC: 89, SC: 82, ST: 77 } },
-      { uni: "DU", college: "DDUC (Deen Dayal Upadhyaya)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 28000, score: { GEN: 685, OBC: 635, SC: 560, ST: 515 }, pct: { GEN: 90, OBC: 85, SC: 78, ST: 72 } },
-      { uni: "DU", college: "PGDAV College (South Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 16000, score: { GEN: 645, OBC: 595, SC: 525, ST: 480 }, pct: { GEN: 86, OBC: 81, SC: 74, ST: 68 } },
+  { uni: "DU", college: "SRCC (North Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 30000, score: { GEN: 782, OBC: 745, SC: 695, ST: 650 }, pct: { GEN: 98, OBC: 95, SC: 90, ST: 86 } },
+  { uni: "DU", college: "Hindu College (North Campus)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 25000, score: { GEN: 760, OBC: 715, SC: 650, ST: 605 }, pct: { GEN: 96, OBC: 93, SC: 87, ST: 82 } },
+  { uni: "DU", college: "Hansraj College (North Campus)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 28000, score: { GEN: 752, OBC: 708, SC: 640, ST: 595 }, pct: { GEN: 95, OBC: 92, SC: 86, ST: 81 } },
+  { uni: "DU", college: "Hansraj College (North Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 24000, score: { GEN: 765, OBC: 720, SC: 660, ST: 615 }, pct: { GEN: 96, OBC: 93, SC: 88, ST: 83 } },
+  { uni: "DU", college: "Kirori Mal College (KMC)", branch: "B.A. (Hons) Economics", city: "Delhi", type: "Central Govt", fees: 18000, score: { GEN: 740, OBC: 695, SC: 620, ST: 580 }, pct: { GEN: 94, OBC: 90, SC: 84, ST: 79 } },
+  { uni: "DU", college: "Ramjas College (North Campus)", branch: "B.Sc (Hons) Statistics", city: "Delhi", type: "Central Govt", fees: 19000, score: { GEN: 710, OBC: 660, SC: 590, ST: 545 }, pct: { GEN: 92, OBC: 88, SC: 81, ST: 76 } },
+  { uni: "DU", college: "Sri Venkateswara College", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 18000, score: { GEN: 735, OBC: 685, SC: 610, ST: 565 }, pct: { GEN: 93, OBC: 89, SC: 82, ST: 77 } },
+  { uni: "DU", college: "DDUC (Deen Dayal Upadhyaya)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 28000, score: { GEN: 685, OBC: 635, SC: 560, ST: 515 }, pct: { GEN: 90, OBC: 85, SC: 78, ST: 72 } },
+  { uni: "DU", college: "PGDAV College (South Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 16000, score: { GEN: 645, OBC: 595, SC: 525, ST: 480 }, pct: { GEN: 86, OBC: 81, SC: 74, ST: 68 } },
 
-      // JAC Delhi
-      { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 13500, OBC: 38000, SC: 95000, ST: 185000 } },
-      { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "IT", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 18000, OBC: 48000, SC: 115000, ST: 220000 } },
-      { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "ECE", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 27000, OBC: 65000, SC: 145000, ST: 265000 } },
-      { uni: "JAC", college: "NSUT Delhi", branch: "CSE", city: "Delhi", type: "State Govt", fees: 240000, rank: { GEN: 11000, OBC: 32000, SC: 85000, ST: 170000 } },
-      { uni: "JAC", college: "NSUT Delhi", branch: "ECE", city: "Delhi", type: "State Govt", fees: 240000, rank: { GEN: 26000, OBC: 62000, SC: 140000, ST: 255000 } },
-      { uni: "JAC", college: "IIIT-Delhi", branch: "CSE", city: "Delhi", type: "State Govt", fees: 450000, rank: { GEN: 16500, OBC: 42000, SC: 105000, ST: 195000 } },
-      { uni: "JAC", college: "IGDTUW Delhi (Women)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 155000, rank: { GEN: 38000, OBC: 85000, SC: 175000, ST: 290000 } },
+  { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 13500, OBC: 38000, SC: 95000, ST: 185000 } },
+  { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "IT", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 18000, OBC: 48000, SC: 115000, ST: 220000 } },
+  { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "ECE", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 27000, OBC: 65000, SC: 145000, ST: 265000 } },
+  { uni: "JAC", college: "NSUT Delhi", branch: "CSE", city: "Delhi", type: "State Govt", fees: 240000, rank: { GEN: 11000, OBC: 32000, SC: 85000, ST: 170000 } },
+  { uni: "JAC", college: "NSUT Delhi", branch: "ECE", city: "Delhi", type: "State Govt", fees: 240000, rank: { GEN: 26000, OBC: 62000, SC: 140000, ST: 255000 } },
+  { uni: "JAC", college: "IIIT-Delhi", branch: "CSE", city: "Delhi", type: "State Govt", fees: 450000, rank: { GEN: 16500, OBC: 42000, SC: 105000, ST: 195000 } },
+  { uni: "JAC", college: "IGDTUW Delhi (Women)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 155000, rank: { GEN: 38000, OBC: 85000, SC: 175000, ST: 290000 } },
 
-      // CSAB / JoSAA (North India)
-      { uni: "CSAB", college: "MNNIT Allahabad", branch: "CSE", city: "Prayagraj", type: "NIT", fees: 178000, rank: { GEN: 5500, OBC: 14000, SC: 42000, ST: 85000 } },
-      { uni: "CSAB", college: "MNNIT Allahabad", branch: "ECE", city: "Prayagraj", type: "NIT", fees: 178000, rank: { GEN: 11500, OBC: 25000, SC: 68000, ST: 125000 } },
-      { uni: "CSAB", college: "NIT Kurukshetra", branch: "CSE", city: "Kurukshetra", type: "NIT", fees: 185000, rank: { GEN: 9500, OBC: 22000, SC: 58000, ST: 110000 } },
-      { uni: "CSAB", college: "NIT Delhi", branch: "CSE", city: "Delhi", type: "NIT", fees: 175000, rank: { GEN: 12500, OBC: 28000, SC: 72000, ST: 135000 } },
-      { uni: "CSAB", college: "IIIT Lucknow", branch: "CSE", city: "Lucknow", type: "IIIT", fees: 245000, rank: { GEN: 14000, OBC: 31000, SC: 78000, ST: 145000 } },
-      { uni: "CSAB", college: "MNIT Jaipur", branch: "ECE", city: "Jaipur", type: "NIT", fees: 182000, rank: { GEN: 15500, OBC: 34000, SC: 84000, ST: 155000 } },
+  { uni: "CSAB", college: "MNNIT Allahabad", branch: "CSE", city: "Prayagraj", type: "NIT", fees: 178000, rank: { GEN: 5500, OBC: 14000, SC: 42000, ST: 85000 } },
+  { uni: "CSAB", college: "MNNIT Allahabad", branch: "ECE", city: "Prayagraj", type: "NIT", fees: 178000, rank: { GEN: 11500, OBC: 25000, SC: 68000, ST: 125000 } },
+  { uni: "CSAB", college: "NIT Kurukshetra", branch: "CSE", city: "Kurukshetra", type: "NIT", fees: 185000, rank: { GEN: 9500, OBC: 22000, SC: 58000, ST: 110000 } },
+  { uni: "CSAB", college: "NIT Delhi", branch: "CSE", city: "Delhi", type: "NIT", fees: 175000, rank: { GEN: 12500, OBC: 28000, SC: 72000, ST: 135000 } },
+  { uni: "CSAB", college: "IIIT Lucknow", branch: "CSE", city: "Lucknow", type: "IIIT", fees: 245000, rank: { GEN: 14000, OBC: 31000, SC: 78000, ST: 145000 } },
+  { uni: "CSAB", college: "MNIT Jaipur", branch: "ECE", city: "Jaipur", type: "NIT", fees: 182000, rank: { GEN: 15500, OBC: 34000, SC: 84000, ST: 155000 } },
 
-      // IPU Delhi
-      { uni: "IPU", college: "USICT (Main Campus)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 110000, rank: { GEN: 48000, OBC: 72000, SC: 165000, ST: 260000 }, pct: { GEN: 92, OBC: 88, SC: 78, ST: 72 } },
-      { uni: "IPU", college: "MAIT Rohini", branch: "CSE", city: "Delhi", type: "Private", fees: 155000, rank: { GEN: 72000, OBC: 98000, SC: 215000, ST: 325000 }, pct: { GEN: 88, OBC: 84, SC: 75, ST: 69 } },
-      { uni: "IPU", college: "MSIT Janakpuri", branch: "CSE", city: "Delhi", type: "Private", fees: 152000, rank: { GEN: 78000, OBC: 105000, SC: 225000, ST: 335000 }, pct: { GEN: 87, OBC: 83, SC: 74, ST: 68 } },
-      { uni: "IPU", college: "BVCOE Delhi", branch: "IT", city: "Delhi", type: "Private", fees: 148000, rank: { GEN: 112000, OBC: 145000, SC: 295000, ST: 420000 }, pct: { GEN: 83, OBC: 79, SC: 70, ST: 64 } },
-      { uni: "IPU", college: "BPIT Rohini", branch: "CSE", city: "Delhi", type: "Private", fees: 142000, rank: { GEN: 102000, OBC: 132000, SC: 275000, ST: 395000 }, pct: { GEN: 84, OBC: 80, SC: 71, ST: 65 } },
+  { uni: "IPU", college: "USICT (Main Campus)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 110000, rank: { GEN: 48000, OBC: 72000, SC: 165000, ST: 260000 }, pct: { GEN: 92, OBC: 88, SC: 78, ST: 72 } },
+  { uni: "IPU", college: "MAIT Rohini", branch: "CSE", city: "Delhi", type: "Private", fees: 155000, rank: { GEN: 72000, OBC: 98000, SC: 215000, ST: 325000 }, pct: { GEN: 88, OBC: 84, SC: 75, ST: 69 } },
+  { uni: "IPU", college: "MSIT Janakpuri", branch: "CSE", city: "Delhi", type: "Private", fees: 152000, rank: { GEN: 78000, OBC: 105000, SC: 225000, ST: 335000 }, pct: { GEN: 87, OBC: 83, SC: 74, ST: 68 } },
+  { uni: "IPU", college: "BVCOE Delhi", branch: "IT", city: "Delhi", type: "Private", fees: 148000, rank: { GEN: 112000, OBC: 145000, SC: 295000, ST: 420000 }, pct: { GEN: 83, OBC: 79, SC: 70, ST: 64 } },
+  { uni: "IPU", college: "BPIT Rohini", branch: "CSE", city: "Delhi", type: "Private", fees: 142000, rank: { GEN: 102000, OBC: 132000, SC: 275000, ST: 395000 }, pct: { GEN: 84, OBC: 80, SC: 71, ST: 65 } },
 
-      // Other North India (Boards / CUET)
-      { uni: "OTHER_NORTH", college: "YMCA (J.C. Bose Univ.)", branch: "CSE", city: "Faridabad", type: "State Govt", fees: 105000, pct: { GEN: 90, OBC: 86, SC: 76, ST: 70 }, score: { GEN: 660, OBC: 615, SC: 540, ST: 495 } },
-      { uni: "OTHER_NORTH", college: "Amity University Noida", branch: "CSE", city: "Noida", type: "Private", fees: 240000, pct: { GEN: 75, OBC: 72, SC: 65, ST: 60 }, score: { GEN: 520, OBC: 485, SC: 430, ST: 390 } },
-      { uni: "OTHER_NORTH", college: "Sharda University", branch: "CSE", city: "Greater Noida", type: "Private", fees: 215000, pct: { GEN: 70, OBC: 66, SC: 60, ST: 55 }, score: { GEN: 470, OBC: 440, SC: 390, ST: 350 } },
-      { uni: "OTHER_NORTH", college: "Graphic Era University", branch: "CSE", city: "Dehradun", type: "Private", fees: 230000, pct: { GEN: 78, OBC: 74, SC: 66, ST: 60 }, score: { GEN: 540, OBC: 500, SC: 440, ST: 400 } },
-      { uni: "OTHER_NORTH", college: "Bennett University", branch: "CSE", city: "Greater Noida", type: "Private", fees: 250000, pct: { GEN: 80, OBC: 76, SC: 68, ST: 62 }, score: { GEN: 580, OBC: 540, SC: 480, ST: 440 } }
-    ];
+  { uni: "OTHER_NORTH", college: "YMCA (J.C. Bose Univ.)", branch: "CSE", city: "Faridabad", type: "State Govt", fees: 105000, pct: { GEN: 90, OBC: 86, SC: 76, ST: 70 }, score: { GEN: 660, OBC: 615, SC: 540, ST: 495 } },
+  { uni: "OTHER_NORTH", college: "Amity University Noida", branch: "CSE", city: "Noida", type: "Private", fees: 240000, pct: { GEN: 75, OBC: 72, SC: 65, ST: 60 }, score: { GEN: 520, OBC: 485, SC: 430, ST: 390 } },
+  { uni: "OTHER_NORTH", college: "Sharda University", branch: "CSE", city: "Greater Noida", type: "Private", fees: 215000, pct: { GEN: 70, OBC: 66, SC: 60, ST: 55 }, score: { GEN: 470, OBC: 440, SC: 390, ST: 350 } },
+  { uni: "OTHER_NORTH", college: "Graphic Era University", branch: "CSE", city: "Dehradun", type: "Private", fees: 230000, pct: { GEN: 78, OBC: 74, SC: 66, ST: 60 }, score: { GEN: 540, OBC: 500, SC: 440, ST: 400 } },
+  { uni: "OTHER_NORTH", college: "Bennett University", branch: "CSE", city: "Greater Noida", type: "Private", fees: 250000, pct: { GEN: 80, OBC: 76, SC: 68, ST: 62 }, score: { GEN: 580, OBC: 540, SC: 480, ST: 440 } }
+];
+
 const more=[["HSTES Haryana","JEE Main / 12th"],["REAP Rajasthan","JEE Main / 12th"],["PTU Punjab","JEE Main / 12th"],["HPTU Himachal","JEE Main / HPCET"],["UTU Uttarakhand","JEE Main / CUET"],["JKBOPEE Jammu & Kashmir","JKCET"],["UGEAC Bihar","JEE Main"],["MP DTE","JEE Main"],["BHU","CUET UG"],["Allahabad University","CUET UG"],["Jamia Millia Islamia","JEE Main / CUET"],["AMU Aligarh","University entrance"]];
-let uni,ex,me={},list=[],saved=[];
-const $=id=>document.getElementById(id);
 
-const LOGOS={}; // add your own files, e.g. {"HBTU Kanpur":"logos/hbtu.png"}
+let uni, ex, me = {}, list = [], saved = [], cmp = [], rankMode = 'rank';
+const $ = id => document.getElementById(id);
+const LOGOS = {};
 function badge(n){if(LOGOS[n])return `<img class="badge" src="${LOGOS[n]}" alt="">`;const h=[...n].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;return `<span class="badge" style="background:hsl(${h} 60% 42%)">${n.split(/[ (]/)[0].slice(0,4)}</span>`}
 function theme(){const r=document.documentElement,d=r.dataset.t?r.dataset.t==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.t=d?'light':'dark'}
-let cmp=[];
-const id=d=>d.college+'|'+d.branch,store=()=>'rp:'+uni.id+':'+ex.unit+':'+me.cat;
-const keep=()=>{try{localStorage.setItem(store(),JSON.stringify(saved))}catch{}};
-const old=()=>{try{return JSON.parse(localStorage.getItem(store()))||[]}catch{return[]}};
+const id = d => d.college+'|'+d.branch;
+const store = () => 'rp:'+uni.id+':'+ex.unit+':'+me.cat;
+const keep = () => {try{localStorage.setItem(store(),JSON.stringify(saved))}catch{}};
+const old = () => {try{return JSON.parse(localStorage.getItem(store()))||[]}catch{return[]}};
+const key = () => ex.unit;
+const rows = () => collegeData.filter(d=>d.uni===uni.id&&d[key()]);
+const sel = (sid,a) => `<select id="${sid}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
+
 function pop(h){$('box').innerHTML=h+'<div class="row"><button onclick="$(\'box\').close()">Close</button></div>';$('box').showModal()}
-function info(i){const d=list[i];pop(`<h2>${badge(d.college)}${d.college}</h2><p>${d.branch}, ${d.city}. ${d.type}. Fees about ₹${d.fees.toLocaleString('en-IN')} a year (demo figure).</p><p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(d.college+' official website placements')}">Search official website and placements</a></p>`)}
+
+// Upgrade 6: Algorithm / Methodology Modal
+function showAlgo(){
+  pop(`<h2>How RankPath Calculates Chances</h2>
+    <p style="margin-top:8px">RankPath uses a <b>logistic sigmoid probability model</b> rather than hard cutoffs so students see smooth, realistic admission probabilities (capped between 5% and 95%).</p>
+    <div class="formula">P(admission) = 100 / (1 + e<sup>−x</sup>)</div>
+    <ul style="padding-left:20px;display:grid;gap:6px;margin-top:10px;font-size:.95rem">
+      <li><b>Rank-based exams (JEE Main):</b> <code>x = (1 − userRank / adjustedCutoff) × 8</code></li>
+      <li><b>Boards Percentage:</b> <code>x = (userPct − adjustedCutoff) / 2</code></li>
+      <li><b>CUET UG Score (out of 800):</b> <code>x = (userScore − adjustedCutoff) / 15</code></li>
+      <li><b>Quota Adjustments (Home State &amp; Female Pool):</b> Applies a relaxed closing-rank factor when the student's domicile matches the counselling state (e.g. UP for UPTAC, Delhi for JAC/IPU) and a supernumerary pool factor for Female candidates in engineering counsellings.</li>
+    </ul>
+    <p style="margin-top:12px"><small>Note: All cutoffs in this demo build are indicative estimates based on historical North India counselling trends.</small></p>`);
+}
+
+// Upgrade 3: 3-Year Cutoff Trend Mini-Chart (SVG) in Details Modal
+function trendChart(base, unit){
+  const yrs = unit === 'rank'
+    ? [{y:'2024', v:Math.round(base*0.92)}, {y:'2025', v:Math.round(base*0.97)}, {y:'2026*', v:base}]
+    : [{y:'2024', v:+(base+(unit==='pct'?1.5:12)).toFixed(1)}, {y:'2025', v:+(base+(unit==='pct'?0.5:5)).toFixed(1)}, {y:'2026*', v:base}];
+  const vals = yrs.map(d=>d.v), max = Math.max(...vals), min = Math.min(...vals)*0.85;
+  const bars = yrs.map((d,i)=>{
+    const h = Math.max(18, Math.round(((d.v - min) / (max - min || 1)) * 70));
+    const x = 45 + i*100;
+    const label = unit==='pct' ? d.v+'%' : d.v.toLocaleString('en-IN');
+    return `<rect x="${x}" y="${95-h}" width="52" height="${h}" rx="8" fill="${i===2?'#5a3df0':'#94a3b8'}"/>
+      <text x="${x+26}" y="${89-h}" text-anchor="middle" font-size="11" font-weight="600" fill="currentColor">${label}</text>
+      <text x="${x+26}" y="114" text-anchor="middle" font-size="12" fill="currentColor">${d.y}</text>`;
+  }).join('');
+  return `<div style="margin:14px 0;padding:12px;border-radius:12px;background:var(--bg);border:1px solid var(--line)">
+    <small style="font-weight:600;display:block;margin-bottom:6px">Estimated 3-Year Closing ${unit.toUpperCase()} Trend</small>
+    <svg viewBox="0 0 340 125" style="width:100%;max-width:340px;display:block;margin:auto">${bars}</svg>
+  </div>`;
+}
+
+function info(i){
+  const d = list[i];
+  const adj = d.adjCutoff;
+  pop(`<h2>${badge(d.college)}${d.college}</h2>
+    <p style="margin-top:6px"><b>${d.branch}</b> • ${d.city} • ${d.type} • Fees: <b>₹${d.fees.toLocaleString('en-IN')}/year</b></p>
+    <p style="margin-top:4px"><small>Your estimated chance: <b>${d.p}%</b> • Adjusted closing ${ex.unit}: <b>${adj.toLocaleString('en-IN')}</b>${d.quotaNote?` (${d.quotaNote})`:''}</small></p>
+    ${trendChart(adj, ex.unit)}
+    <p><a target="_blank" rel="noopener" href="https://www.google.com/search?q=${encodeURIComponent(d.college+' official website placements')}">Search official website and placements ↗</a></p>`);
+}
+
 function compare(i){const k=cmp.indexOf(list[i]);k<0?cmp.length<3&&cmp.push(list[i]):cmp.splice(k,1);redraw()}
-function table(){const r=(n,f)=>`<tr><th>${n}</th>${cmp.map(d=>`<td>${f(d)}</td>`).join('')}</tr>`;pop('<h2>Compare colleges</h2><table>'+r('College',d=>d.college)+r('Branch',d=>d.branch)+r('City',d=>d.city)+r('Type',d=>d.type)+r('Fees / year',d=>'₹'+d.fees.toLocaleString('en-IN'))+r('Chance',d=>d.p+'%')+r('Est. closing',d=>d[key()][me.cat].toLocaleString('en-IN'))+'</table>')}
+function table(){const r=(n,f)=>`<tr><th>${n}</th>${cmp.map(d=>`<td>${f(d)}</td>`).join('')}</tr>`;pop('<h2>Compare colleges</h2><table>'+r('College',d=>d.college)+r('Branch',d=>d.branch)+r('City',d=>d.city)+r('Type',d=>d.type)+r('Fees / year',d=>'₹'+d.fees.toLocaleString('en-IN'))+r('Chance',d=>d.p+'%')+r('Adj. closing',d=>d.adjCutoff.toLocaleString('en-IN'))+'</table>')}
 function arrange(){saved.sort((a,b)=>a.p-b.p);keep();redraw()}
 let from;function drop(i){if(from!=null){saved.splice(i,0,...saved.splice(from,1));from=null;keep();redraw()}}
-function share(){window.open('https://wa.me/?text='+encodeURIComponent('My RankPath list (demo estimates)\n'+saved.map((d,i)=>`${i+1}. ${d.college}, ${d.branch}`).join('\n')))}
+function share(){window.open('https://wa.me/?text='+encodeURIComponent('My RankPath list (demo estimates)\n'+saved.map((d,i)=>`${i+1}. ${d.college}, ${d.branch} (${d.p}%)`).join('\n')))}
+
+// Upgrade 2: Export Preference List as CSV (Excel-compatible)
+function exportCSV(){
+  const header = ['Choice #','College','Branch','City','Type','Annual Fees (INR)','Estimated Chance (%)','Status','Adjusted Cutoff'];
+  const sourceList = saved.length ? saved : list;
+  const csvRows = sourceList.map((d,i)=>[
+    i+1, `"${d.college}"`, `"${d.branch}"`, `"${d.city}"`, d.type, d.fees, d.p,
+    d.p>=70?'Safe':d.p>=40?'Moderate':'Dream', d.adjCutoff
+  ].join(','));
+  const blob = new Blob([[header.join(','), ...csvRows].join('\n')], {type:'text/csv;charset=utf-8;'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `RankPath_${uni.id}_${me.cat}_List.csv`;
+  a.click();
+}
+
 function show(n,h){if(n!==3)$('v').classList?.remove('still');document.body?.classList.toggle('home',n===0);$('v').innerHTML=h;[...$('path').children].forEach((e,i)=>e.className=i<=n?'on':'');scrollTo({top:0,behavior:'smooth'})}
 function home(){show(0,'<h2>Which counselling?</h2><div class="grid">'+counsellings.map((c,i)=>`<button class="pick" onclick="pickUni(${i})"><i>${c.id.slice(0,3)}</i><h3>${c.name}</h3><small>${c.desc}</small></button>`).join('')+'</div><h2>Cutoff data not added yet</h2><div class="grid">'+more.map(m=>`<div class="pick"><b>${m[0]}</b><small>${m[1]}</small></div>`).join('')+'</div>')}
 function pickUni(i){uni=counsellings[i];exams()}
 const opts=()=>uni.exams.filter(e=>!(uni.id==='DU'&&e.value==='BOARDS'));
 function exams(){show(1,`<h2>${uni.name}: which exam did you take?</h2><div class="grid">${opts().map((e,i)=>`<button class="pick" onclick="pickEx(${i})">${e.label}</button>`).join('')}</div><div class="row"><button onclick="home()">Back</button></div>`)}
-function pickEx(i){ex=opts()[i];details()}
-const key=()=>ex.unit;
-const rows=()=>collegeData.filter(d=>d.uni===uni.id&&d[key()]);
-const sel=(id,a)=>`<select id="${id}">${a.map(x=>`<option>${x}</option>`).join('')}</select>`;
-function details(){const d=rows(),u=k=>[...new Set(d.map(x=>x[k]))].sort();
-show(2,`<h2>Enter your details</h2><form onsubmit="search(event)"><div class="grid">
-<label>Name<input id="nm" placeholder="Optional"></label>
-<label>${ex.label}<input id="val" type="number" step="any" required min="${ex.unit==='score'?0:1}" max="${ex.unit==='pct'?100:ex.unit==='score'?800:2000000}" placeholder="${ex.placeholder}"></label>
-<label>Category${sel('cat',Object.keys(d[0]?.[key()]||{GEN:0}))}</label>
-<label>Branch / course${sel('br',['All',...u('branch')])}</label>
-<label>Gender${sel('gen',['Male','Female','Other'])}</label>
-<label>City${sel('city',['All',...u('city')])}</label>
-<label>Maximum yearly fees (₹)<input id="fee" type="number" min="0" placeholder="No limit"></label></div>
-<div class="row"><button type="button" onclick="exams()">Back</button><button class="go">Find colleges</button></div></form>`)}
-function chance(v,c){const x=ex.unit==='rank'?(1-v/c)*8:(v-c)/(ex.unit==='pct'?2:15);return Math.round(Math.min(95,100/(1+Math.exp(-x))))}
-function search(e){e.preventDefault();const v=+$('val').value,br=$('br').value,ct=$('city').value,f=+$('fee').value||Infinity;me={cat:$('cat').value,name:$('nm').value};
-list=rows().filter(d=>(br==='All'||d.branch===br)&&(ct==='All'||d.city===ct)&&d.fees<=f&&($('gen').value==='Female'||!d.college.includes('Women'))).map(d=>({...d,p:chance(v,d[key()][me.cat])})).filter(d=>d.p>=5).sort((a,b)=>b.p-a.p);cmp=[];saved=old();loading()}
-function loading(){const quick=globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches;if(quick)return results();
-$('load').classList?.add('on');$('msg').textContent='Checking your eligibility';
-setTimeout(()=>$('msg').textContent='Matching colleges and branches',700);
-setTimeout(()=>{results();$('load').classList?.remove('on')},1500)}
-function card(d,btn){const [t,c]=d.p>=70?['Safe','safe']:d.p>=40?['Moderate','mod']:['Dream','dream'];return `<article style="--c:var(--${c});--p:${d.p}"><div class="ring"><b>${d.p}%</b></div><div><h3>${badge(d.college)}${d.college}</h3><p>${d.branch}, ${d.city}. ${d.type}, ₹${d.fees.toLocaleString('en-IN')}/year</p><em>${t}</em> <small>Estimated closing ${ex.unit}: ${d[key()][me.cat].toLocaleString('en-IN')}</small></div><div>${btn}</div></article>`}
-function results(){show(3,`<h2 id="t"></h2><div class="stats">${[['Safe','safe',70,101],['Moderate','mod',40,70],['Dream','dream',0,40]].map(g=>`<div style="--c:var(--${g[1]})"><b>${list.filter(d=>d.p>=g[2]&&d.p<g[3]).length}</b>${g[0]}</div>`).join('')}</div>${list.length?list.map((d,i)=>card(d,`<button onclick="add(${i})">${saved.some(x=>id(x)===id(d))?'Added':'Add'}</button> <button onclick="compare(${i})">${cmp.includes(d)?'Selected':'Compare'}</button> <button onclick="info(${i})">Details</button>`)).join(''):'<p>No matches found. Try changing the branch, city or fees filter.</p>'}
-${saved.length?'<h2>My preference list</h2><div class="row"><button onclick="arrange()">Auto arrange: Dream first</button><button onclick="share()">Share on WhatsApp</button></div><p>Drag on a computer, or use the arrows.</p>'+saved.map((d,i)=>`<div draggable="true" ondragstart="from=${i}" ondragover="event.preventDefault()" ondrop="drop(${i})"><b>Choice ${i+1}</b>`+card(d,`<button aria-label="Move up" onclick="move(${i},-1)">↑</button> <button aria-label="Move down" onclick="move(${i},1)">↓</button> <button onclick="del(${i})">Remove</button>`)+'</div>').join(''):''}
-<div class="row">${cmp.length>1?'<button class="go" onclick="table()">Compare selected</button>':''}<button onclick="details()">Edit details</button><button onclick="home()">New counselling</button><button class="go" onclick="print()">Print / PDF</button></div>`);$('t').textContent=(me.name?me.name+', ':'')+list.length+' options found'}
+function pickEx(i){ex=opts()[i];rankMode='rank';details()}
+
+// Upgrade 1: Rank <-> Percentile Toggle for JEE Main
+function setRankMode(mode){
+  rankMode = mode;
+  const lbl = $('valLbl');
+  const inp = $('val');
+  if(!lbl || !inp) return;
+  if(mode==='pctile'){
+    lbl.textContent = 'JEE Main Percentile (0 – 100)';
+    inp.min = 1; inp.max = 100; inp.step = '0.01'; inp.placeholder = 'e.g. 92.5'; inp.value = '';
+    $('convHint').textContent = 'Auto-converts percentile to approx. CRL rank (~14L candidates).';
+  } else {
+    lbl.textContent = ex.label;
+    inp.min = 1; inp.max = 2000000; inp.step = '1'; inp.placeholder = ex.placeholder; inp.value = '';
+    $('convHint').textContent = '';
+  }
+  $('btnRank').classList.toggle('active', mode==='rank');
+  $('btnPctile').classList.toggle('active', mode==='pctile');
+}
+
+function details(){
+  const d = rows(), u = k => [...new Set(d.map(x=>x[k]))].sort();
+  const toggleHtml = ex.unit==='rank'
+    ? `<div class="pill-toggle"><button type="button" id="btnRank" class="active" onclick="setRankMode('rank')">By CRL Rank</button><button type="button" id="btnPctile" onclick="setRankMode('pctile')">By Percentile</button></div>`
+    : '';
+  show(2,`<h2>Enter your details</h2><form onsubmit="search(event)"><div class="grid">
+    <label>Name<input id="nm" placeholder="Optional"></label>
+    <label>${toggleHtml}<span id="valLbl">${ex.label}</span><input id="val" type="number" step="any" required min="${ex.unit==='score'?0:1}" max="${ex.unit==='pct'?100:ex.unit==='score'?800:2000000}" placeholder="${ex.placeholder}"><small id="convHint" style="font-weight:400"></small></label>
+    <label>Category${sel('cat',Object.keys(d[0]?.[key()]||{GEN:0}))}</label>
+    <label>Home State / Domicile${sel('hs',['Other','UP','Delhi','Haryana','Rajasthan','Punjab','Uttarakhand'])}</label>
+    <label>Branch / course${sel('br',['All',...u('branch')])}</label>
+    <label>Gender${sel('gen',['Male','Female','Other'])}</label>
+    <label>City${sel('city',['All',...u('city')])}</label>
+    <label>Maximum yearly fees (₹)<input id="fee" type="number" min="0" placeholder="No limit"></label></div>
+    <div class="row"><button type="button" onclick="exams()">Back</button><button class="go">Find colleges</button></div></form>`);
+}
+
+// Upgrade 4: Quota-adjusted cutoff (Home State + Female supernumerary pool)
+function adjustCutoff(base, uniObj, hs, gender, unit){
+  let mult = 1, notes = [];
+  if(uniObj.homeState && uniObj.homeState !== 'Other' && hs === uniObj.homeState){
+    mult *= unit==='rank' ? 1.18 : 0.96;
+    notes.push(hs + ' Home State');
+  }
+  if(gender === 'Female' && ['UPTAC','JAC','CSAB','IPU'].includes(uniObj.id)){
+    mult *= unit==='rank' ? 1.15 : 0.97;
+    notes.push('Female Pool');
+  }
+  const adj = unit==='rank' ? Math.round(base * mult) : +(base * mult).toFixed(1);
+  return { adj, quotaNote: notes.join(' + ') };
+}
+
+function chance(v, c){
+  const x = ex.unit==='rank' ? (1 - v/c) * 8 : (v - c) / (ex.unit==='pct' ? 2 : 15);
+  return Math.round(Math.min(95, 100 / (1 + Math.exp(-x))));
+}
+
+function computeList(v){
+  return rows()
+    .filter(d=>(me.br==='All'||d.branch===me.br)&&(me.ct==='All'||d.city===me.ct)&&d.fees<=me.f&&(me.gen==='Female'||!d.college.includes('Women')))
+    .map(d=>{
+      const { adj, quotaNote } = adjustCutoff(d[key()][me.cat], uni, me.hs, me.gen, ex.unit);
+      return {...d, adjCutoff: adj, quotaNote, p: chance(v, adj)};
+    })
+    .filter(d=>d.p>=5)
+    .sort((a,b)=>b.p-a.p);
+}
+
+function search(e){
+  e.preventDefault();
+  let v = +$('val').value;
+  if(ex.unit==='rank' && rankMode==='pctile'){
+    // Approx JEE Main CRL Rank from percentile (~14,00,000 candidates)
+    v = Math.max(1, Math.round(((100 - v) / 100) * 1400000));
+  }
+  me = {
+    cat: $('cat').value, name: $('nm').value, val: v,
+    hs: $('hs').value, br: $('br').value, ct: $('city').value,
+    gen: $('gen').value, f: +$('fee').value || Infinity
+  };
+  list = computeList(me.val);
+  cmp = []; saved = old();
+  loading();
+}
+
+// Upgrade 5: Live "What-If" Slider Handler
+function slideVal(newVal){
+  me.val = +newVal;
+  $('slideReadout').textContent = ex.unit==='pct' ? me.val + '%' : (ex.unit==='score' ? me.val + ' / 800' : 'Rank ' + me.val.toLocaleString('en-IN'));
+  list = computeList(me.val);
+  saved = saved.map(s=>{
+    const m = list.find(x=>id(x)===id(s));
+    return m ? {...s, p:m.p, adjCutoff:m.adjCutoff} : s;
+  });
+  redraw();
+}
+
+function loading(){
+  const quick = globalThis.matchMedia?.('(prefers-reduced-motion:reduce)').matches;
+  if(quick) return results();
+  $('load').classList?.add('on'); $('msg').textContent = 'Checking your eligibility';
+  setTimeout(()=>$('msg').textContent='Applying quota & matching branches',700);
+  setTimeout(()=>{results();$('load').classList?.remove('on')},1500);
+}
+
+function card(d,btn){
+  const [t,c] = d.p>=70 ? ['Safe','safe'] : d.p>=40 ? ['Moderate','mod'] : ['Dream','dream'];
+  return `<article style="--c:var(--${c});--p:${d.p}"><div class="ring"><b>${d.p}%</b></div><div><h3>${badge(d.college)}${d.college}${d.quotaNote?`<span class="quota-tag">${d.quotaNote}</span>`:''}</h3><p>${d.branch}, ${d.city}. ${d.type}, ₹${d.fees.toLocaleString('en-IN')}/year</p><em>${t}</em> <small>Adj. closing ${ex.unit}: ${d.adjCutoff.toLocaleString('en-IN')}</small></div><div>${btn}</div></article>`;
+}
+
+function results(){
+  const sMin = ex.unit==='rank'?1000:(ex.unit==='pct'?50:200);
+  const sMax = ex.unit==='rank'?450000:(ex.unit==='pct'?100:800);
+  const sStep = ex.unit==='rank'?1000:(ex.unit==='pct'?0.5:5);
+  const readout = ex.unit==='pct' ? me.val + '%' : (ex.unit==='score' ? me.val + ' / 800' : 'Rank ' + me.val.toLocaleString('en-IN'));
+
+  show(3,`<h2 id="t"></h2>
+    <div class="slider-box">
+      <div class="shead"><span>What-If Simulator — slide your ${ex.unit} to see live chances:</span><span id="slideReadout" style="color:var(--brand)">${readout}</span></div>
+      <input type="range" min="${sMin}" max="${sMax}" step="${sStep}" value="${Math.min(sMax,Math.max(sMin,me.val))}" oninput="slideVal(this.value)">
+    </div>
+    <div class="stats">${[['Safe','safe',70,101],['Moderate','mod',40,70],['Dream','dream',0,40]].map(g=>`<div style="--c:var(--${g[1]})"><b>${list.filter(d=>d.p>=g[2]&&d.p<g[3]).length}</b>${g[0]}</div>`).join('')}</div>
+    ${list.length?list.map((d,i)=>card(d,`<button onclick="add(${i})">${saved.some(x=>id(x)===id(d))?'Added':'Add'}</button> <button onclick="compare(${i})">${cmp.includes(d)?'Selected':'Compare'}</button> <button onclick="info(${i})">Details</button>`)).join(''):'<p>No matches found. Try adjusting the slider, branch, city or fees filter.</p>'}
+    ${saved.length?'<h2>My preference list</h2><div class="row"><button onclick="arrange()">Auto arrange: Dream first</button><button onclick="share()">Share on WhatsApp</button><button onclick="exportCSV()">Export CSV</button></div><p>Drag on a computer, or use the arrows.</p>'+saved.map((d,i)=>`<div draggable="true" ondragstart="from=${i}" ondragover="event.preventDefault()" ondrop="drop(${i})"><b>Choice ${i+1}</b>`+card(d,`<button aria-label="Move up" onclick="move(${i},-1)">↑</button> <button aria-label="Move down" onclick="move(${i},1)">↓</button> <button onclick="del(${i})">Remove</button>`)+'</div>').join(''):''}
+    <div class="row">${cmp.length>1?'<button class="go" onclick="table()">Compare selected</button>':''}<button onclick="exportCSV()">Export CSV</button><button onclick="details()">Edit details</button><button onclick="home()">New counselling</button><button class="go" onclick="print()">Print / PDF</button></div>`);
+  $('t').textContent = (me.name?me.name+', ':'') + list.length + ' options found';
+}
+
 const redraw=()=>{const y=scrollY;$('v').classList?.add('still');results();scrollTo({top:y,behavior:'instant'})};
 function add(i){if(!saved.some(x=>id(x)===id(list[i])))saved.push(list[i]);keep();redraw()}
 function move(i,s){const j=i+s;if(saved[j]){[saved[i],saved[j]]=[saved[j],saved[i]];keep();redraw()}}
