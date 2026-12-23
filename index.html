@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RankPath — North India Multi-University Counselling & Preference Generator</title>
+  <style>
+    :root {
+      --primary: #0f4c75;
+      --primary-dark: #0a3654;
+      --accent: #3282b8;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #1b262c;
+      --muted: #5a6b7c;
+      --border: #dce4ec;
+      --safe-bg: #e6f7ee;
+      --safe-text: #0f6b3e;
+      --mod-bg: #fff4e5;
+      --mod-text: #b25e09;
+      --amb-bg: #eaf2ff;
+      --amb-text: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary), var(--accent));
+      color: #fff;
+      padding: 26px 20px;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(15, 76, 117, 0.2);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+    .logo-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+    }
+    header p {
+      margin-top: 6px;
+      opacity: 0.92;
+      font-size: 0.98rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 24px auto 48px;
+      padding: 0 16px;
+    }
+
+    .stepper {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+    .step-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #e2e8f0;
+      color: #475569;
+      font-size: 0.85rem;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .step-pill.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 76, 117, 0.25);
+    }
+    .step-pill.done {
+      background: var(--safe-bg);
+      color: var(--safe-text);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .uni-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+    .uni-card {
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      cursor: pointer;
+      background: #fff;
+      transition: all 0.2s;
+    }
+    .uni-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(15, 76, 117, 0.08);
+    }
+    .uni-card.selected {
+      border-color: var(--primary);
+      background: #f0f7fc;
+    }
+    .uni-card h3 {
+      font-size: 1.02rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .uni-card .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .uni-tag {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: #fff;
+    }
+    .field input:focus, .field select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(50, 130, 184, 0.15);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 20px;
+      align-items: center;
+    }
+    button {
+      padding: 11px 22px;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.1s, background 0.2s;
+    }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #edf2f7; color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #e2e8f0; }
+
+    .note { font-size: 0.82rem; color: var(--muted); margin-left: auto; }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      text-align: center;
+    }
+    .stat-box .num { font-size: 1.65rem; font-weight: 800; color: var(--primary); }
+    .stat-box .lbl { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: 0.4px; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; }
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+    th {
+      background: #f1f5f9;
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+    tr:hover td { background: #f8fbff; }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-safe { background: var(--safe-bg); color: var(--safe-text); }
+    .badge-mod { background: var(--mod-bg); color: var(--mod-text); }
+    .badge-amb { background: var(--amb-bg); color: var(--amb-text); }
+
+    .chance-bar { display: flex; align-items: center; gap: 8px; font-weight: 700; }
+    .bar-bg { width: 75px; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 999px; }
+
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--muted); }
+    .hidden { display: none !important; }
+
+    footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 20px; }
+
+    @media print {
+      header { padding: 14px; }
+      .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: 1px solid #ccc; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="logo-circle">R</span>
+      <span>RankPath</span>
+    </div>
+    <p>North India Multi-University Counselling &amp; College Preference Generator (UPTAC • DU / CUET • JAC Delhi • CSAB • IPU • Boards Merit)</p>
+  </header>
+
+  <main class="container">
+    <div class="stepper no-print">
+      <div class="step-pill active" id="pill1">1. Choose University / Counselling</div>
+      <div class="step-pill" id="pill2">2. Qualifying Exam &amp; Details</div>
+      <div class="step-pill" id="pill3">3. Preference List &amp; Chances</div>
+    </div>
+
+    <!-- STEP 1: University / Counselling Selection -->
+    <section class="card no-print" id="step1">
+      <div class="section-title">
+        <span>Step 1: Select University / Counselling Board</span>
+      </div>
+      <div class="uni-grid" id="uniGrid"></div>
+    </section>
+
+    <!-- STEP 2: Exam & Student Details -->
+    <section class="card no-print hidden" id="step2">
+      <div class="section-title">
+        <span id="step2Title">Step 2: Enter Your Exam &amp; Details</span>
+        <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:0.85rem;" onclick="goToStep(1)">← Change University</button>
+      </div>
+
+      <form id="rankForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="examType">Qualifying Exam Given</label>
+            <select id="examType" required></select>
+          </div>
+
+          <div class="field">
+            <label for="scoreInput" id="scoreLabel">JEE Main CRL Rank</label>
+            <input type="number" id="scoreInput" step="any" required placeholder="Enter value" />
+          </div>
+
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category">
+              <option value="GEN">General (UR / OPEN)</option>
+              <option value="OBC">OBC-NCL</option>
+              <option value="SC">SC</option>
+              <option value="ST">ST</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="branch">Preferred Branch / Course</label>
+            <select id="branch"></select>
+          </div>
+
+          <div class="field">
+            <label for="city">Preferred City / Region</label>
+            <select id="city"></select>
+          </div>
+
+          <div class="field">
+            <label for="budget">Max Annual Fees (₹)</label>
+            <select id="budget">
+              <option value="999999">No Budget Limit</option>
+              <option value="50000">Up to ₹50,000 / yr</option>
+              <option value="120000">Up to ₹1,20,000 / yr</option>
+              <option value="160000">Up to ₹1,60,000 / yr</option>
+              <option value="250000">Up to ₹2,50,000 / yr</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Search Colleges &amp; Show Chances →</button>
+          <button type="button" class="btn-secondary" id="fillSampleBtn">Fill Sample Data</button>
+          <span class="note">*Indicative North India cutoff data for project demo</span>
+        </div>
+      </form>
+    </section>
+
+    <!-- STEP 3: Results -->
+    <section class="card hidden" id="step3">
+      <div class="section-title">
+        <span>Your Personalized Preference List</span>
+        <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:0.85rem;" onclick="goToStep(2)">← Edit Details</button>
+          <button type="button" class="btn-secondary" style="padding:7px 14px;font-size:0.85rem;" onclick="window.print()">Print / Save PDF</button>
+        </div>
+      </div>
+
+      <p style="font-size:0.9rem;color:#475569;margin-bottom:14px;" id="profileSummary"></p>
+      <div class="stats-grid" id="statsGrid"></div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Pref #</th>
+              <th>College Name</th>
+              <th>Course / Branch</th>
+              <th>City / Type</th>
+              <th>Annual Fees</th>
+              <th id="cutoffColHeader">Prev. Closing</th>
+              <th>Admission Chance</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="resultsBody"></tbody>
+        </table>
+      </div>
+      <div id="emptyState" class="empty-state hidden">
+        No colleges matched your selected filters or score. Try widening the budget, selecting "All Branches", or choosing "All Cities".
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <strong>RankPath</strong> — North India Multi-University Preference Generator | Built by Devansh Kumar, Dev Sharma &amp; Ayush Pal
+  </footer>
+
+  <script>
+    // Counselling & University Catalog
+    const counsellings = [
+      {
+        id: "UPTAC",
+        name: "UPTAC (AKTU / UP Govt.)",
+        desc: "B.Tech admissions across Uttar Pradesh (IET, KNIT, HBTU, JSS, KIET, AKGEC, IPEC, etc.)",
+        tag: "JEE Main / Boards",
+        exams: [
+          { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 85000, placeholder: "e.g. 85000" },
+          { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 84, placeholder: "e.g. 84" }
+        ]
+      },
+      {
+        id: "DU",
+        name: "Delhi University (DU CSAS)",
+        desc: "UG admissions in North & South Campus colleges (SRCC, Hindu, Hansraj, Venky, Ramjas, etc.)",
+        tag: "CUET UG / Boards",
+        exams: [
+          { value: "CUET", label: "CUET UG Normalized Score (out of 800)", unit: "score", sample: 715, placeholder: "e.g. 715" },
+          { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 93, placeholder: "e.g. 93" }
+        ]
+      },
+      {
+        id: "JAC",
+        name: "JAC Delhi",
+        desc: "Premier Delhi govt. engineering institutes (DTU, NSUT, IIIT-Delhi, IGDTUW)",
+        tag: "JEE Main Rank",
+        exams: [
+          { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 32000, placeholder: "e.g. 32000" }
+        ]
+      },
+      {
+        id: "CSAB",
+        name: "JoSAA / CSAB (North India NITs/IIITs)",
+        desc: "NITs & IIITs in North India (NIT Kurukshetra, MNNIT Allahabad, IIIT Lucknow, NIT Delhi)",
+        tag: "JEE Main Rank",
+        exams: [
+          { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 24000, placeholder: "e.g. 24000" }
+        ]
+      },
+      {
+        id: "IPU",
+        name: "GGSIPU (IP University, Delhi)",
+        desc: "Top Delhi-NCR engineering colleges under IPU (USICT, MAIT, MSIT, BVCOE, BPIT)",
+        tag: "JEE Main / Boards",
+        exams: [
+          { value: "JEE", label: "JEE Main (CRL Rank)", unit: "rank", sample: 95000, placeholder: "e.g. 95000" },
+          { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 88, placeholder: "e.g. 88" }
+        ]
+      },
+      {
+        id: "OTHER_NORTH",
+        name: "Other North India Universities (Boards / Merit)",
+        desc: "Direct merit / counselling options across Delhi-NCR, Haryana, UP & Uttarakhand (DTU, Amity, Sharda, Graphic Era, YMCA)",
+        tag: "Only Boards / CUET",
+        exams: [
+          { value: "BOARDS", label: "Class 12 Boards Percentage (%)", unit: "pct", sample: 82, placeholder: "e.g. 82" },
+          { value: "CUET", label: "CUET UG Score (out of 800)", unit: "score", sample: 580, placeholder: "e.g. 580" }
+        ]
+      }
+    ];
+
+    // Indicative College Dataset across North India
+    // mode: "rank" (lower is better), "score" (out of 800, higher is better), "pct" (out of 100%, higher is better)
+    const collegeData = [
+      // UPTAC
+      { uni: "UPTAC", college: "HBTU Kanpur", branch: "CSE", city: "Kanpur", type: "Govt", fees: 135000, rank: { GEN: 31000, OBC: 44000, SC: 120000, ST: 210000 }, pct: { GEN: 94, OBC: 91, SC: 82, ST: 76 } },
+      { uni: "UPTAC", college: "IET Lucknow", branch: "CSE", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 42000, OBC: 58000, SC: 145000, ST: 240000 }, pct: { GEN: 92, OBC: 89, SC: 80, ST: 74 } },
+      { uni: "UPTAC", college: "IET Lucknow", branch: "IT", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 51000, OBC: 68000, SC: 165000, ST: 270000 }, pct: { GEN: 90, OBC: 87, SC: 78, ST: 72 } },
+      { uni: "UPTAC", college: "IET Lucknow", branch: "ECE", city: "Lucknow", type: "Govt", fees: 89775, rank: { GEN: 68000, OBC: 89000, SC: 195000, ST: 310000 }, pct: { GEN: 88, OBC: 84, SC: 75, ST: 70 } },
+      { uni: "UPTAC", college: "KNIT Sultanpur", branch: "CSE", city: "Sultanpur", type: "Govt", fees: 69000, rank: { GEN: 62000, OBC: 82000, SC: 185000, ST: 295000 }, pct: { GEN: 89, OBC: 85, SC: 76, ST: 70 } },
+      { uni: "UPTAC", college: "JSS Academy (JSSATE)", branch: "CSE", city: "Noida", type: "Private", fees: 152000, rank: { GEN: 66000, OBC: 84000, SC: 190000, ST: 300000 }, pct: { GEN: 88, OBC: 85, SC: 75, ST: 70 } },
+      { uni: "UPTAC", college: "JSS Academy (JSSATE)", branch: "IT", city: "Noida", type: "Private", fees: 152000, rank: { GEN: 85000, OBC: 108000, SC: 230000, ST: 350000 }, pct: { GEN: 86, OBC: 82, SC: 72, ST: 68 } },
+      { uni: "UPTAC", college: "KIET Group of Institutions", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 141000, rank: { GEN: 92000, OBC: 118000, SC: 250000, ST: 380000 }, pct: { GEN: 85, OBC: 81, SC: 72, ST: 66 } },
+      { uni: "UPTAC", college: "AKGEC Ghaziabad", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 140000, rank: { GEN: 105000, OBC: 135000, SC: 275000, ST: 410000 }, pct: { GEN: 83, OBC: 79, SC: 70, ST: 65 } },
+      { uni: "UPTAC", college: "Galgotias College (GCET)", branch: "CSE", city: "Greater Noida", type: "Private", fees: 115600, rank: { GEN: 118000, OBC: 150000, SC: 290000, ST: 425000 }, pct: { GEN: 82, OBC: 78, SC: 69, ST: 64 } },
+      { uni: "UPTAC", college: "GL Bajaj Institute", branch: "CSE", city: "Greater Noida", type: "Private", fees: 132000, rank: { GEN: 128000, OBC: 162000, SC: 305000, ST: 445000 }, pct: { GEN: 80, OBC: 76, SC: 68, ST: 62 } },
+      { uni: "UPTAC", college: "IPEC Ghaziabad", branch: "CSE", city: "Ghaziabad", type: "Private", fees: 126000, rank: { GEN: 265000, OBC: 330000, SC: 510000, ST: 660000 }, pct: { GEN: 72, OBC: 68, SC: 60, ST: 55 } },
+      { uni: "UPTAC", college: "IPEC Ghaziabad", branch: "IT", city: "Ghaziabad", type: "Private", fees: 126000, rank: { GEN: 340000, OBC: 420000, SC: 620000, ST: 760000 }, pct: { GEN: 68, OBC: 64, SC: 57, ST: 52 } },
+
+      // DU (CUET out of 800 / Boards %)
+      { uni: "DU", college: "SRCC (North Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 30000, score: { GEN: 782, OBC: 745, SC: 695, ST: 650 }, pct: { GEN: 98, OBC: 95, SC: 90, ST: 86 } },
+      { uni: "DU", college: "Hindu College (North Campus)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 25000, score: { GEN: 760, OBC: 715, SC: 650, ST: 605 }, pct: { GEN: 96, OBC: 93, SC: 87, ST: 82 } },
+      { uni: "DU", college: "Hansraj College (North Campus)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 28000, score: { GEN: 752, OBC: 708, SC: 640, ST: 595 }, pct: { GEN: 95, OBC: 92, SC: 86, ST: 81 } },
+      { uni: "DU", college: "Hansraj College (North Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 24000, score: { GEN: 765, OBC: 720, SC: 660, ST: 615 }, pct: { GEN: 96, OBC: 93, SC: 88, ST: 83 } },
+      { uni: "DU", college: "Kirori Mal College (KMC)", branch: "B.A. (Hons) Economics", city: "Delhi", type: "Central Govt", fees: 18000, score: { GEN: 740, OBC: 695, SC: 620, ST: 580 }, pct: { GEN: 94, OBC: 90, SC: 84, ST: 79 } },
+      { uni: "DU", college: "Ramjas College (North Campus)", branch: "B.Sc (Hons) Statistics", city: "Delhi", type: "Central Govt", fees: 19000, score: { GEN: 710, OBC: 660, SC: 590, ST: 545 }, pct: { GEN: 92, OBC: 88, SC: 81, ST: 76 } },
+      { uni: "DU", college: "Sri Venkateswara College", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 18000, score: { GEN: 735, OBC: 685, SC: 610, ST: 565 }, pct: { GEN: 93, OBC: 89, SC: 82, ST: 77 } },
+      { uni: "DU", college: "DDUC (Deen Dayal Upadhyaya)", branch: "B.Sc (Hons) Computer Science", city: "Delhi", type: "Central Govt", fees: 28000, score: { GEN: 685, OBC: 635, SC: 560, ST: 515 }, pct: { GEN: 90, OBC: 85, SC: 78, ST: 72 } },
+      { uni: "DU", college: "PGDAV College (South Campus)", branch: "B.Com (Hons)", city: "Delhi", type: "Central Govt", fees: 16000, score: { GEN: 645, OBC: 595, SC: 525, ST: 480 }, pct: { GEN: 86, OBC: 81, SC: 74, ST: 68 } },
+
+      // JAC Delhi
+      { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 13500, OBC: 38000, SC: 95000, ST: 185000 } },
+      { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "IT", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 18000, OBC: 48000, SC: 115000, ST: 220000 } },
+      { uni: "JAC", college: "DTU (Delhi Technological Univ.)", branch: "ECE", city: "Delhi", type: "State Govt", fees: 236000, rank: { GEN: 27000, OBC: 65000, SC: 145000, ST: 265000 } },
+      { uni: "JAC", college: "NSUT Delhi", branch: "CSE", city: "Delhi", type: "State Govt", fees: 240000, rank: { GEN: 11000, OBC: 32000, SC: 85000, ST: 170000 } },
+      { uni: "JAC", college: "NSUT Delhi", branch: "ECE", city: "Delhi", type: "State Govt", fees: 240000, rank: { GEN: 26000, OBC: 62000, SC: 140000, ST: 255000 } },
+      { uni: "JAC", college: "IIIT-Delhi", branch: "CSE", city: "Delhi", type: "State Govt", fees: 450000, rank: { GEN: 16500, OBC: 42000, SC: 105000, ST: 195000 } },
+      { uni: "JAC", college: "IGDTUW Delhi (Women)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 155000, rank: { GEN: 38000, OBC: 85000, SC: 175000, ST: 290000 } },
+
+      // CSAB / JoSAA (North India)
+      { uni: "CSAB", college: "MNNIT Allahabad", branch: "CSE", city: "Prayagraj", type: "NIT", fees: 178000, rank: { GEN: 5500, OBC: 14000, SC: 42000, ST: 85000 } },
+      { uni: "CSAB", college: "MNNIT Allahabad", branch: "ECE", city: "Prayagraj", type: "NIT", fees: 178000, rank: { GEN: 11500, OBC: 25000, SC: 68000, ST: 125000 } },
+      { uni: "CSAB", college: "NIT Kurukshetra", branch: "CSE", city: "Kurukshetra", type: "NIT", fees: 185000, rank: { GEN: 9500, OBC: 22000, SC: 58000, ST: 110000 } },
+      { uni: "CSAB", college: "NIT Delhi", branch: "CSE", city: "Delhi", type: "NIT", fees: 175000, rank: { GEN: 12500, OBC: 28000, SC: 72000, ST: 135000 } },
+      { uni: "CSAB", college: "IIIT Lucknow", branch: "CSE", city: "Lucknow", type: "IIIT", fees: 245000, rank: { GEN: 14000, OBC: 31000, SC: 78000, ST: 145000 } },
+      { uni: "CSAB", college: "MNIT Jaipur", branch: "ECE", city: "Jaipur", type: "NIT", fees: 182000, rank: { GEN: 15500, OBC: 34000, SC: 84000, ST: 155000 } },
+
+      // IPU Delhi
+      { uni: "IPU", college: "USICT (Main Campus)", branch: "CSE", city: "Delhi", type: "State Govt", fees: 110000, rank: { GEN: 48000, OBC: 72000, SC: 165000, ST: 260000 }, pct: { GEN: 92, OBC: 88, SC: 78, ST: 72 } },
+      { uni: "IPU", college: "MAIT Rohini", branch: "CSE", city: "Delhi", type: "Private", fees: 155000, rank: { GEN: 72000, OBC: 98000, SC: 215000, ST: 325000 }, pct: { GEN: 88, OBC: 84, SC: 75, ST: 69 } },
+      { uni: "IPU", college: "MSIT Janakpuri", branch: "CSE", city: "Delhi", type: "Private", fees: 152000, rank: { GEN: 78000, OBC: 105000, SC: 225000, ST: 335000 }, pct: { GEN: 87, OBC: 83, SC: 74, ST: 68 } },
+      { uni: "IPU", college: "BVCOE Delhi", branch: "IT", city: "Delhi", type: "Private", fees: 148000, rank: { GEN: 112000, OBC: 145000, SC: 295000, ST: 420000 }, pct: { GEN: 83, OBC: 79, SC: 70, ST: 64 } },
+      { uni: "IPU", college: "BPIT Rohini", branch: "CSE", city: "Delhi", type: "Private", fees: 142000, rank: { GEN: 102000, OBC: 132000, SC: 275000, ST: 395000 }, pct: { GEN: 84, OBC: 80, SC: 71, ST: 65 } },
+
+      // Other North India (Boards / CUET)
+      { uni: "OTHER_NORTH", college: "YMCA (J.C. Bose Univ.)", branch: "CSE", city: "Faridabad", type: "State Govt", fees: 105000, pct: { GEN: 90, OBC: 86, SC: 76, ST: 70 }, score: { GEN: 660, OBC: 615, SC: 540, ST: 495 } },
+      { uni: "OTHER_NORTH", college: "Amity University Noida", branch: "CSE", city: "Noida", type: "Private", fees: 240000, pct: { GEN: 75, OBC: 72, SC: 65, ST: 60 }, score: { GEN: 520, OBC: 485, SC: 430, ST: 390 } },
+      { uni: "OTHER_NORTH", college: "Sharda University", branch: "CSE", city: "Greater Noida", type: "Private", fees: 215000, pct: { GEN: 70, OBC: 66, SC: 60, ST: 55 }, score: { GEN: 470, OBC: 440, SC: 390, ST: 350 } },
+      { uni: "OTHER_NORTH", college: "Graphic Era University", branch: "CSE", city: "Dehradun", type: "Private", fees: 230000, pct: { GEN: 78, OBC: 74, SC: 66, ST: 60 }, score: { GEN: 540, OBC: 500, SC: 440, ST: 400 } },
+      { uni: "OTHER_NORTH", college: "Bennett University", branch: "CSE", city: "Greater Noida", type: "Private", fees: 250000, pct: { GEN: 80, OBC: 76, SC: 68, ST: 62 }, score: { GEN: 580, OBC: 540, SC: 480, ST: 440 } }
+    ];
+
+    let selectedUni = null;
+
+    function renderUniCards() {
+      const grid = document.getElementById("uniGrid");
+      grid.innerHTML = counsellings.map(c => `
+        <div class="uni-card" data-id="${c.id}" onclick="selectUni('${c.id}')">
+          <h3>${c.name}</h3>
+          <div class="meta">${c.desc}</div>
+          <span class="uni-tag">${c.tag}</span>
+        </div>
+      `).join("");
+    }
+
+    function selectUni(id) {
+      selectedUni = counsellings.find(c => c.id === id);
+      document.querySelectorAll(".uni-card").forEach(el => {
+        el.classList.toggle("selected", el.dataset.id === id);
+      });
+
+      document.getElementById("step2Title").textContent = `Step 2: ${selectedUni.name} — Exam & Details`;
+
+      // Populate exam dropdown
+      const examSelect = document.getElementById("examType");
+      examSelect.innerHTML = selectedUni.exams.map(e => `<option value="${e.value}">${e.label}</option>`).join("");
+      updateScoreField();
+
+      // Populate branch dropdown based on selected university
+      const uniRows = collegeData.filter(d => d.uni === id);
+      const branches = [...new Set(uniRows.map(d => d.branch))];
+      document.getElementById("branch").innerHTML =
+        `<option value="ALL">All Branches / Courses</option>` +
+        branches.map(b => `<option value="${b}">${b}</option>`).join("");
+
+      // Populate city dropdown based on selected university
+      const cities = [...new Set(uniRows.map(d => d.city))];
+      document.getElementById("city").innerHTML =
+        `<option value="ALL">All Cities</option>` +
+        cities.map(ct => `<option value="${ct}">${ct}</option>`).join("");
+
+      goToStep(2);
+    }
+
+    function updateScoreField() {
+      if (!selectedUni) return;
+      const examVal = document.getElementById("examType").value;
+      const ex = selectedUni.exams.find(e => e.value === examVal);
+      document.getElementById("scoreLabel").textContent = ex.label;
+      const input = document.getElementById("scoreInput");
+      input.placeholder = ex.placeholder;
+      input.value = ex.sample;
+      if (ex.unit === "pct") { input.min = 35; input.max = 100; }
+      else if (ex.unit === "score") { input.min = 1; input.max = 800; }
+      else { input.min = 1; input.max = 1500000; }
+    }
+
+    function goToStep(step) {
+      document.getElementById("step1").classList.toggle("hidden", step !== 1);
+      document.getElementById("step2").classList.toggle("hidden", step !== 2);
+      document.getElementById("step3").classList.toggle("hidden", step !== 3);
+
+      ["pill1", "pill2", "pill3"].forEach((pid, idx) => {
+        const el = document.getElementById(pid);
+        el.classList.remove("active", "done");
+        if (idx + 1 < step) el.classList.add("done");
+        else if (idx + 1 === step) el.classList.add("active");
+      });
+    }
+
+    function calcChance(userVal, cutoff, unit) {
+      if (unit === "rank") {
+        // lower is better
+        const ratio = userVal / cutoff;
+        if (ratio <= 0.65) return { pct: 95, label: "Safe", cls: "badge-safe", color: "#15803d" };
+        if (ratio <= 0.88) return { pct: 85, label: "Safe", cls: "badge-safe", color: "#15803d" };
+        if (ratio <= 1.00) return { pct: 72, label: "Moderate", cls: "badge-mod", color: "#d97706" };
+        if (ratio <= 1.12) return { pct: 54, label: "Moderate", cls: "badge-mod", color: "#d97706" };
+        if (ratio <= 1.30) return { pct: 32, label: "Ambitious", cls: "badge-amb", color: "#2563eb" };
+        return null;
+      } else {
+        // higher is better (pct or CUET score)
+        const diff = userVal - cutoff;
+        const scale = unit === "pct" ? 1 : 8; // 1% ≈ 8 marks in 800-scale CUET
+        if (diff >= 5 * scale) return { pct: 95, label: "Safe", cls: "badge-safe", color: "#15803d" };
+        if (diff >= 2 * scale) return { pct: 85, label: "Safe", cls: "badge-safe", color: "#15803d" };
+        if (diff >= 0) return { pct: 72, label: "Moderate", cls: "badge-mod", color: "#d97706" };
+        if (diff >= -3 * scale) return { pct: 52, label: "Moderate", cls: "badge-mod", color: "#d97706" };
+        if (diff >= -7 * scale) return { pct: 30, label: "Ambitious", cls: "badge-amb", color: "#2563eb" };
+        return null;
+      }
+    }
+
+    function formatCutoff(val, unit) {
+      if (unit === "rank") return "Rank " + val.toLocaleString("en-IN");
+      if (unit === "pct") return val + "% Boards";
+      return val + " / 800";
+    }
+
+    function generateList(e) {
+      e.preventDefault();
+      if (!selectedUni) return;
+
+      const examVal = document.getElementById("examType").value;
+      const ex = selectedUni.exams.find(x => x.value === examVal);
+      const userVal = parseFloat(document.getElementById("scoreInput").value);
+      const category = document.getElementById("category").value;
+      const branch = document.getElementById("branch").value;
+      const city = document.getElementById("city").value;
+      const budget = parseInt(document.getElementById("budget").value, 10);
+
+      document.getElementById("cutoffColHeader").textContent =
+        ex.unit === "rank" ? "Prev. Closing Rank" : (ex.unit === "pct" ? "Prev. Cutoff (%)" : "Prev. CUET Score");
+
+      document.getElementById("profileSummary").textContent =
+        `${selectedUni.name}  •  Exam: ${ex.label} = ${userVal}  •  Category: ${category}  •  Branch: ${branch === "ALL" ? "All" : branch}`;
+
+      const results = collegeData
+        .filter(d => d.uni === selectedUni.id)
+        .filter(d => d[ex.unit] && d[ex.unit][category] !== undefined)
+        .filter(d => (branch === "ALL" || d.branch === branch))
+        .filter(d => (city === "ALL" || d.city === city))
+        .filter(d => d.fees <= budget)
+        .map(d => {
+          const cutoff = d[ex.unit][category];
+          const ch = calcChance(userVal, cutoff, ex.unit);
+          return ch ? { ...d, cutoff, ...ch } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => ex.unit === "rank" ? a.cutoff - b.cutoff : b.cutoff - a.cutoff);
+
+      const safeCount = results.filter(r => r.label === "Safe").length;
+      const modCount = results.filter(r => r.label === "Moderate").length;
+      const ambCount = results.filter(r => r.label === "Ambitious").length;
+
+      document.getElementById("statsGrid").innerHTML = `
+        <div class="stat-box"><div class="num">${results.length}</div><div class="lbl">Matching Options</div></div>
+        <div class="stat-box"><div class="num" style="color:#15803d;">${safeCount}</div><div class="lbl">Safe Choices</div></div>
+        <div class="stat-box"><div class="num" style="color:#d97706;">${modCount}</div><div class="lbl">Moderate Choices</div></div>
+        <div class="stat-box"><div class="num" style="color:#2563eb;">${ambCount}</div><div class="lbl">Ambitious Choices</div></div>
+      `;
+
+      const tbody = document.getElementById("resultsBody");
+      const empty = document.getElementById("emptyState");
+
+      if (results.length === 0) {
+        tbody.innerHTML = "";
+        empty.classList.remove("hidden");
+      } else {
+        empty.classList.add("hidden");
+        tbody.innerHTML = results.map((r, i) => `
+          <tr>
+            <td><strong>#${i + 1}</strong></td>
+            <td><strong>${r.college}</strong></td>
+            <td>${r.branch}</td>
+            <td>${r.city} <span style="color:#64748b;font-size:0.82rem;">(${r.type})</span></td>
+            <td>₹${r.fees.toLocaleString("en-IN")}</td>
+            <td>${formatCutoff(r.cutoff, ex.unit)}</td>
+            <td>
+              <div class="chance-bar">
+                <div class="bar-bg"><div class="bar-fill" style="width:${r.pct}%;background:${r.color};"></div></div>
+                <span>${r.pct}%</span>
+              </div>
+            </td>
+            <td><span class="badge ${r.cls}">${r.label}</span></td>
+          </tr>
+        `).join("");
+      }
+
+      goToStep(3);
+    }
+
+    document.getElementById("examType").addEventListener("change", updateScoreField);
+    document.getElementById("fillSampleBtn").addEventListener("click", updateScoreField);
+    document.getElementById("rankForm").addEventListener("submit", generateList);
+
+    renderUniCards();
+  </script>
+</body>
+</html>
