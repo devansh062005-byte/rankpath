@@ -13,13 +13,14 @@ p,small{color:var(--mute)}
 #path{display:flex;margin-top:22px}
 #path span{flex:1;border-top:5px solid var(--line);padding-top:8px;font-size:.85rem;color:var(--mute);transition:.4s}
 #path span.on{border-color:var(--brand);color:var(--ink);font-weight:600}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;align-items:start}
 button,input,select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:11px 14px}
 button{cursor:pointer;transition:border-color .2s,transform .2s}button:hover{border-color:var(--brand);transform:translateY(-2px)}
 :focus-visible{outline:3px solid var(--brand);outline-offset:2px}
 .pick{text-align:left;padding:16px}.pick small{display:block;margin-top:4px}
 .go{background:var(--brand);border-color:var(--brand);color:var(--card);font-weight:600}
-label{display:grid;gap:5px;font-weight:600}
+label{display:flex;flex-direction:column;gap:6px;font-weight:600;align-items:stretch}
+form input,form select{width:100%;height:46px}
 .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px;align-items:center}
 article{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:10px;display:grid;grid-template-columns:76px 1fr auto;gap:14px;align-items:center}
 .ring{width:72px;height:72px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
@@ -47,7 +48,6 @@ main{max-width:1040px}
 .pick i{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;margin-bottom:12px;background:linear-gradient(135deg,#6a4dff,#ff5c9d);color:#fff;font:700 .85rem Sora,sans-serif}
 div.pick{border-style:dashed;box-shadow:none}
 form{background:var(--card);border-radius:22px;padding:24px;box-shadow:0 14px 40px rgba(40,30,120,.12)}
-input,select{width:100%}
 .go{background:linear-gradient(100deg,#5a3df0,#a23fc0);color:#fff;border:0;padding:13px 26px}
 article{border-radius:18px;border-left:6px solid var(--c);box-shadow:0 8px 22px rgba(40,30,120,.08)}
 @media(max-width:700px){.hero{grid-template-columns:1fr;padding:26px}.demo{transform:none}}
@@ -84,7 +84,7 @@ td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 .slider-box .shead{display:flex;justify-content:space-between;align-items:center;font-weight:600;flex-wrap:wrap;gap:8px}
 .slider-box input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--brand);cursor:pointer}
 .formula{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:monospace;font-size:.95rem;margin:12px 0;text-align:center}
-.pill-toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:6px}
+.pill-toggle{display:inline-flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;width:fit-content}
 .pill-toggle button{border:0;border-radius:0;padding:6px 12px;font-size:.85rem;background:transparent}
 .pill-toggle button.active{background:var(--brand);color:#fff;font-weight:600}
 .quota-tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.75rem;font-weight:600;background:rgba(61,55,201,.12);color:var(--brand);margin-left:6px}
@@ -105,7 +105,6 @@ td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left}
 <div id="load" role="status"><i></i><span id="msg"></span></div>
 <section id="v" aria-live="polite"></section>
 <p style="margin-top:30px"><small>Cutoffs and chances are demo estimates, not official data. Always check the official counselling website before filling your choices.</small></p>
-<p><small>Built by Devansh Kumar, Dev Sharma &amp; Ayush Pal</small></p>
 </main>
 <script>
 const counsellings = [
@@ -245,7 +244,6 @@ const sel = (sid,a) => `<select id="${sid}">${a.map(x=>`<option>${x}</option>`).
 
 function pop(h){$('box').innerHTML=h+'<div class="row"><button onclick="$(\'box\').close()">Close</button></div>';$('box').showModal()}
 
-// Upgrade 6: Algorithm / Methodology Modal
 function showAlgo(){
   pop(`<h2>How RankPath Calculates Chances</h2>
     <p style="margin-top:8px">RankPath uses a <b>logistic sigmoid probability model</b> rather than hard cutoffs so students see smooth, realistic admission probabilities (capped between 5% and 95%).</p>
@@ -259,7 +257,6 @@ function showAlgo(){
     <p style="margin-top:12px"><small>Note: All cutoffs in this demo build are indicative estimates based on historical North India counselling trends.</small></p>`);
 }
 
-// Upgrade 3: 3-Year Cutoff Trend Mini-Chart (SVG) in Details Modal
 function trendChart(base, unit){
   const yrs = unit === 'rank'
     ? [{y:'2024', v:Math.round(base*0.92)}, {y:'2025', v:Math.round(base*0.97)}, {y:'2026*', v:base}]
@@ -295,7 +292,6 @@ function arrange(){saved.sort((a,b)=>a.p-b.p);keep();redraw()}
 let from;function drop(i){if(from!=null){saved.splice(i,0,...saved.splice(from,1));from=null;keep();redraw()}}
 function share(){window.open('https://wa.me/?text='+encodeURIComponent('My RankPath list (demo estimates)\n'+saved.map((d,i)=>`${i+1}. ${d.college}, ${d.branch} (${d.p}%)`).join('\n')))}
 
-// Upgrade 2: Export Preference List as CSV (Excel-compatible)
 function exportCSV(){
   const header = ['Choice #','College','Branch','City','Type','Annual Fees (INR)','Estimated Chance (%)','Status','Adjusted Cutoff'];
   const sourceList = saved.length ? saved : list;
@@ -317,7 +313,6 @@ const opts=()=>uni.exams.filter(e=>!(uni.id==='DU'&&e.value==='BOARDS'));
 function exams(){show(1,`<h2>${uni.name}: which exam did you take?</h2><div class="grid">${opts().map((e,i)=>`<button class="pick" onclick="pickEx(${i})">${e.label}</button>`).join('')}</div><div class="row"><button onclick="home()">Back</button></div>`)}
 function pickEx(i){ex=opts()[i];rankMode='rank';details()}
 
-// Upgrade 1: Rank <-> Percentile Toggle for JEE Main
 function setRankMode(mode){
   rankMode = mode;
   const lbl = $('valLbl');
@@ -339,21 +334,30 @@ function setRankMode(mode){
 function details(){
   const d = rows(), u = k => [...new Set(d.map(x=>x[k]))].sort();
   const toggleHtml = ex.unit==='rank'
-    ? `<div class="pill-toggle"><button type="button" id="btnRank" class="active" onclick="setRankMode('rank')">By CRL Rank</button><button type="button" id="btnPctile" onclick="setRankMode('pctile')">By Percentile</button></div>`
+    ? `<div class="pill-toggle" style="margin-bottom:16px"><button type="button" id="btnRank" class="active" onclick="setRankMode('rank')">By CRL Rank</button><button type="button" id="btnPctile" onclick="setRankMode('pctile')">By Percentile</button></div>`
     : '';
-  show(2,`<h2>Enter your details</h2><form onsubmit="search(event)"><div class="grid">
+  const feeSelect = `<select id="fee">
+    <option value="">No limit</option>
+    <option value="50000">Up to ₹50,000 / year</option>
+    <option value="100000">Up to ₹1,00,000 / year</option>
+    <option value="150000">Up to ₹1,50,000 / year</option>
+    <option value="200000">Up to ₹2,00,000 / year</option>
+    <option value="250000">Up to ₹2,50,000 / year</option>
+    <option value="350000">Up to ₹3,50,000 / year</option>
+    <option value="500000">Up to ₹5,00,000 / year</option>
+  </select>`;
+  show(2,`<h2>Enter your details</h2><form onsubmit="search(event)">${toggleHtml}<div class="grid">
     <label>Name<input id="nm" placeholder="Optional"></label>
-    <label>${toggleHtml}<span id="valLbl">${ex.label}</span><input id="val" type="number" step="any" required min="${ex.unit==='score'?0:1}" max="${ex.unit==='pct'?100:ex.unit==='score'?800:2000000}" placeholder="${ex.placeholder}"><small id="convHint" style="font-weight:400"></small></label>
+    <label><span id="valLbl">${ex.label}</span><input id="val" type="number" step="any" required min="${ex.unit==='score'?0:1}" max="${ex.unit==='pct'?100:ex.unit==='score'?800:2000000}" placeholder="${ex.placeholder}"><small id="convHint" style="font-weight:400"></small></label>
     <label>Category${sel('cat',Object.keys(d[0]?.[key()]||{GEN:0}))}</label>
     <label>Home State / Domicile${sel('hs',['Other','UP','Delhi','Haryana','Rajasthan','Punjab','Uttarakhand'])}</label>
     <label>Branch / course${sel('br',['All',...u('branch')])}</label>
     <label>Gender${sel('gen',['Male','Female','Other'])}</label>
     <label>City${sel('city',['All',...u('city')])}</label>
-    <label>Maximum yearly fees (₹)<input id="fee" type="number" min="0" placeholder="No limit"></label></div>
+    <label>Maximum yearly fees (₹)${feeSelect}</label></div>
     <div class="row"><button type="button" onclick="exams()">Back</button><button class="go">Find colleges</button></div></form>`);
 }
 
-// Upgrade 4: Quota-adjusted cutoff (Home State + Female supernumerary pool)
 function adjustCutoff(base, uniObj, hs, gender, unit){
   let mult = 1, notes = [];
   if(uniObj.homeState && uniObj.homeState !== 'Other' && hs === uniObj.homeState){
@@ -388,7 +392,6 @@ function search(e){
   e.preventDefault();
   let v = +$('val').value;
   if(ex.unit==='rank' && rankMode==='pctile'){
-    // Approx JEE Main CRL Rank from percentile (~14,00,000 candidates)
     v = Math.max(1, Math.round(((100 - v) / 100) * 1400000));
   }
   me = {
@@ -401,7 +404,6 @@ function search(e){
   loading();
 }
 
-// Upgrade 5: Live "What-If" Slider Handler
 function slideVal(newVal){
   me.val = +newVal;
   $('slideReadout').textContent = ex.unit==='pct' ? me.val + '%' : (ex.unit==='score' ? me.val + ' / 800' : 'Rank ' + me.val.toLocaleString('en-IN'));
